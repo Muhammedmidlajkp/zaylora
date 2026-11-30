@@ -1,0 +1,34 @@
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 32px;
+  background: var(--espresso);
+  color: var(--ivory);
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background var(--dur) var(--ease);
+}
+.cta:hover {
+  background: var(--gold-deep);
+}
+.cta.ghost {
+  background: none;
+  color: var(--espresso);
+  border: 1px solid var(--espresso);
+}
+.cta.ghost:hover {
+  background: var(--espresso);
+  color: var(--ivory);
+}
+.cta.block {
+  width: 100%;
+  margin-top: 16px;
+  min-height: 52px;
+}
+.cta:disabled {
+  background: var(--taupe);
+  cursor: not-allowed;
+}

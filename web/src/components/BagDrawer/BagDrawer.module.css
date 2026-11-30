@@ -1,0 +1,14 @@
+.close:hover {
+  color: var(--gold-deep);
+}
+.empty {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--taupe);
+}
+.bagTotal {
+  font: 600 18px var(--sans);
+}
+footer .grow {
+  flex: 1;
+}

@@ -1,0 +1,7 @@
+build
+node_modules
+reference-shots
+current-shots
+.react-router
+public
+*.json

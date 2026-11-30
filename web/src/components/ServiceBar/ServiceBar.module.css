@@ -1,0 +1,32 @@
+.service {
+  background: var(--champagne);
+  color: var(--espresso);
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.08em;
+  padding-inline: var(--m);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.service select {
+  font: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--taupe);
+  color: var(--espresso);
+  padding: 2px 0;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .waPart {
+    display: none;
+  }
+  .service {
+    gap: 12px;
+  }
+}

@@ -1,0 +1,18 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--taupe);
+  color: var(--espresso);
+  font: 600 13px/1 var(--sans);
+  transition:
+    background var(--dur),
+    color var(--dur);
+}
+.chip:hover,
+.chip[aria-pressed='true'] {
+  background: var(--espresso);
+  color: var(--ivory);
+  border-color: var(--espresso);
+}

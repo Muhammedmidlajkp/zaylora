@@ -1,0 +1,21 @@
+.close:hover {
+  color: var(--gold-deep);
+}
+.sinput {
+  width: 100%;
+  font: 500 28px/1.2 var(--serif);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--espresso);
+  padding: 12px 0;
+  color: var(--espresso);
+}
+.sugs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.results {
+  margin-top: 24px;
+}

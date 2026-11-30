@@ -1,0 +1,41 @@
+[
+  {"id":"noor","name":"Noor Chikankari Kurta Set","price":4290,"cat":"sets","img":"cat-sets","hover":"fabric-macro-2","gallery":["fabric-macro-2","fabric-macro-1"],
+   "spec":"Full sleeve · Ankle length · Lined","sleeve":"Full sleeve","length":"Ankle","lining":"Lined","sheer":null,
+   "facts":[["Sleeve","Full sleeve"],["Length","Ankle length"],["Lining","Lined"]],
+   "sizes":["XS","S","M","L","XL"],"lengths":[],"colour":{"name":"Lilac","hex":"#C9C1DC"},"featured":true,"demo":false},
+
+  {"id":"inaya","name":"Inaya Plissé Set","price":3490,"cat":"sets","img":"cat-pleated","hover":"fabric-macro-1","gallery":["fabric-macro-1","fabric-macro-2"],
+   "spec":"Full sleeve · Ankle length · Opaque","sleeve":"Full sleeve","length":"Ankle","lining":null,"sheer":"Opaque",
+   "facts":[["Sleeve","Full sleeve"],["Length","Ankle length"],["Sheerness","Opaque"]],
+   "sizes":["XS","S","M","L","XL"],"lengths":[],"colour":{"name":"White","hex":"#F3EFE8"},"featured":false,"demo":false},
+
+  {"id":"mehr","name":"Mehr Pleated Purdah","price":3990,"cat":"purdah","img":"cat-purdah","hover":"fabric-macro-1","gallery":["fabric-macro-1","fabric-macro-2"],
+   "spec":"Full length · Pleated · Snap front","sleeve":null,"length":"Floor","lining":null,"sheer":null,
+   "facts":[["Length","Full length"],["Style","Pleated"],["Closure","Snap front"]],
+   "sizes":["XS","S","M","L","XL"],"lengths":[52,54,56,58],"colour":{"name":"Stone","hex":"#CFC3B4"},"featured":true,"demo":false},
+
+  {"id":"safa","name":"Safa Chanderi Overlayer","price":4590,"cat":"overlayers","img":"cat-overlayer","hover":"fabric-macro-2","gallery":["fabric-macro-2","fabric-macro-1"],
+   "spec":"Full sleeve · Knee length · Sheer Chanderi","sleeve":"Full sleeve","length":"Knee","lining":null,"sheer":"Semi-sheer",
+   "facts":[["Sleeve","Full sleeve"],["Length","Knee length"],["Fabric","Chanderi"],["Sheerness","Semi-sheer"]],
+   "sizes":["XS","S","M","L","XL"],"lengths":[52,54,56,58],"colour":{"name":"Taupe","hex":"#A89580"},"featured":true,"demo":false},
+
+  {"id":"amara","name":"Amara Occasion Anarkali","price":7490,"cat":"occasion","img":"cat-occasion","hover":"fabric-macro-1","gallery":["fabric-macro-1","fabric-macro-2"],
+   "spec":"Full sleeve · Floor length · Lined","sleeve":"Full sleeve","length":"Floor","lining":"Lined","sheer":null,
+   "facts":[["Sleeve","Full sleeve"],["Length","Floor length"],["Lining","Lined"]],
+   "sizes":["XS","S","M","L","XL"],"lengths":[],"colour":{"name":"Navy","hex":"#27405E"},"featured":false,"demo":false},
+
+  {"id":"sand-hijab","name":"Everyday Hijab, Sand","price":790,"cat":"hijabs","img":"cat-hijabs","hover":"fabric-macro-2","gallery":["fabric-macro-2","fabric-macro-1"],
+   "spec":"One size · Colour-matched to the set","sleeve":null,"length":null,"lining":null,"sheer":null,
+   "facts":[["Size","One size"],["Style","Hijab"],["Colour","Sand"]],
+   "sizes":["One size"],"lengths":[],"colour":{"name":"Sand","hex":"#D8C3A5"},"featured":true,"demo":true},
+
+  {"id":"blush-khimaar","name":"Layla Khimaar, Blush","price":1490,"cat":"hijabs","img":"hijab-match-set","hover":"fabric-macro-1","gallery":["fabric-macro-1","fabric-macro-2"],
+   "spec":"One size · Long drape","sleeve":null,"length":null,"lining":null,"sheer":null,
+   "facts":[["Size","One size"],["Style","Khimaar"],["Colour","Blush"]],
+   "sizes":["One size"],"lengths":[],"colour":{"name":"Blush","hex":"#E6C9B8"},"featured":false,"demo":true},
+
+  {"id":"zoya","name":"Zoya Everyday Kurta Set","price":3290,"cat":"sets","img":"cat-sets","hover":"fabric-macro-1","gallery":["fabric-macro-1","fabric-macro-2"],
+   "spec":"Full sleeve · Ankle length · Opaque","sleeve":"Full sleeve","length":"Ankle","lining":null,"sheer":"Opaque",
+   "facts":[["Sleeve","Full sleeve"],["Length","Ankle length"],["Sheerness","Opaque"]],
+   "sizes":["XS","S","M","L","XL"],"lengths":[],"colour":{"name":"Lilac","hex":"#C9C1DC"},"featured":false,"demo":true}
+]

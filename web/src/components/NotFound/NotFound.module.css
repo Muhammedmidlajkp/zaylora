@@ -1,0 +1,37 @@
+.nf {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  padding: 64px var(--m);
+}
+.nf h1 {
+  font: 500 56px/1.05 var(--serif);
+}
+.actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+.form {
+  display: flex;
+  border-bottom: 1px solid var(--espresso);
+  width: min(420px, 100%);
+  margin-top: 16px;
+}
+.form input {
+  flex: 1;
+  border: 0;
+  background: none;
+  font: inherit;
+  min-height: 48px;
+  color: var(--espresso);
+}
+.form .go {
+  border: 0;
+}

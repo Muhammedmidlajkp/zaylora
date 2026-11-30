@@ -1,0 +1,14 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px var(--gut);
+}
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px var(--gut);
+  }
+}
+.two {
+  grid-template-columns: repeat(2, 1fr);
+}

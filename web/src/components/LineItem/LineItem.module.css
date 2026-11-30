@@ -1,0 +1,35 @@
+.item {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.item img {
+  width: 72px;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+.item h4 {
+  font: 500 18px/1.2 var(--serif);
+}
+.s {
+  font-size: 13px;
+  color: var(--taupe);
+}
+.amt {
+  font: 600 14px var(--sans);
+}
+.item .rm {
+  margin-top: 8px;
+  padding: 4px 0;
+}
+.item.compact {
+  grid-template-columns: 56px 1fr auto;
+}
+.item.compact img {
+  width: 56px;
+}
+.item.onSummary {
+  border-color: #d9cdbd;
+}

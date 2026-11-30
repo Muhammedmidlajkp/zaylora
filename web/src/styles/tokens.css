@@ -1,0 +1,43 @@
+/* Design tokens. These values are the ZAYLORA brand and match the approved design: do not change them. */
+:root {
+  /* colour */
+  --ivory: #f8f5ef;
+  --champagne: #efe6d9;
+  --espresso: #30251f;
+  --taupe: #6f6255;
+  --gold-deep: #7d6440;
+  --gold: #b69a70; /* antique gold: diamonds and ornaments only, never text on light */
+  --line: #e8e0d6;
+
+  /* type */
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Manrope', system-ui, sans-serif;
+
+  /* spacing (phone first): page margin, grid gutter, section padding */
+  --m: 16px;
+  --gut: 16px;
+  --sec: 64px;
+
+  /* shape: square corners everywhere */
+  --radius: 0;
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --dur: 240ms;
+
+  /* layers */
+  --z-sticky: 30;
+  --z-header: 40;
+  --z-menu: 39;
+  --z-overlay: 60;
+  --z-sheet: 61;
+  --z-toast: 80;
+  --z-skip: 100;
+}
+@media (min-width: 900px) {
+  :root {
+    --m: 64px;
+    --gut: 24px;
+    --sec: 96px;
+  }
+}
