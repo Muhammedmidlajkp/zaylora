@@ -1,0 +1,104 @@
+[
+ {
+  "slot_id": "S08",
+  "option": 1,
+  "source": "Pexels",
+  "photo_page_url": "https://www.pexels.com/photo/a-woman-in-brown-hijab-and-white-long-sleeve-shirt-9218394/",
+  "thumb_url": "https://images.pexels.com/photos/9218394/pexels-photo-9218394.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "photographer": "PNW Production",
+  "photographer_url": "https://www.pexels.com/@pnw-prod/",
+  "licence": {
+   "name": "Pexels License",
+   "url": "https://www.pexels.com/license/"
+  },
+  "original_dimensions": "3723x5577",
+  "one_line_reason": "Shoulders-up, fully draped taupe jersey hijab on a plain warm blush wall, soft even light; closest to ivory/champagne/espresso mood.",
+  "rule_check": "hijab fully draped YES; plain wall YES; one woman YES; modest YES; no logos YES; warm soft light YES; people: Middle Eastern/N. African look, not South Asian/Gulf-certain",
+  "concerns": "Subject ethnicity not confirmed South Asian/Gulf; hijab is jersey (not chiffon); crop to 4:5 fine from 2:3. Same shoot as 9218391/9218640 (use one per slot only)."
+ },
+ {
+  "slot_id": "S08",
+  "option": 2,
+  "source": "Pexels",
+  "photo_page_url": "https://www.pexels.com/photo/woman-in-beige-hijab-5125334/",
+  "thumb_url": "https://images.pexels.com/photos/5125334/pexels-photo-5125334.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "photographer": "Artem Podrez",
+  "photographer_url": "https://www.pexels.com/@artempodrez/",
+  "licence": {
+   "name": "Pexels License",
+   "url": "https://www.pexels.com/license/"
+  },
+  "original_dimensions": "2160x3840",
+  "one_line_reason": "Rich draped beige hijab on plain tan studio backdrop, half-length, strong hijab-forward framing.",
+  "rule_check": "hijab fully draped YES; plain wall YES; one woman YES; modest YES; no logos YES; light soft studio YES",
+  "concerns": "Backdrop is a deeper tan than ivory; 9:16 original so 4:5 crop loses some drape; hand on chest; ethnicity not confirmed South Asian/Gulf; same-shoot twin 5125324 exists (do not reuse)."
+ },
+ {
+  "slot_id": "S08",
+  "option": 3,
+  "source": "Pexels",
+  "photo_page_url": "https://www.pexels.com/photo/woman-in-beige-hijab-sitting-9218391/",
+  "thumb_url": "https://images.pexels.com/photos/9218391/pexels-photo-9218391.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "photographer": "PNW Production",
+  "photographer_url": "https://www.pexels.com/@pnw-prod/",
+  "licence": {
+   "name": "Pexels License",
+   "url": "https://www.pexels.com/license/"
+  },
+  "original_dimensions": "4016x6016",
+  "one_line_reason": "Calm seated portrait on cream wall, beige hijab and ivory tunic, half-length crop possible.",
+  "rule_check": "hijab draped YES; plain wall YES; modest YES; no logos YES; warm soft light YES",
+  "concerns": "Full seated pose with jeans visible, needs tight crop; same shoot as option 1 so looks repetitive; ethnicity not confirmed."
+ },
+ {
+  "slot_id": "S09",
+  "option": 1,
+  "source": "Pexels",
+  "photo_page_url": "https://www.pexels.com/photo/elegant-portrait-of-woman-in-beige-hijab-40242003/",
+  "thumb_url": "https://images.pexels.com/photos/40242003/pexels-photo-40242003.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "photographer": "M ZASS",
+  "photographer_url": "https://www.pexels.com/@m-zass-2155993020/",
+  "licence": {
+   "name": "Pexels License",
+   "url": "https://www.pexels.com/license/"
+  },
+  "original_dimensions": "2592x3887",
+  "one_line_reason": "Tonal champagne hijab with matching open abaya and inner dress on warm brown studio backdrop; clearly a coordinated set.",
+  "rule_check": "coordinated set YES; hijab drape visible YES; modest YES; plain backdrop YES; no logos YES",
+  "concerns": "Model appears Black African, not South Asian/Gulf; backdrop deeper brown than S08 options so mood differs; strong contrast."
+ },
+ {
+  "slot_id": "S09",
+  "option": 2,
+  "source": "Pexels",
+  "photo_page_url": "https://www.pexels.com/photo/woman-posing-in-white-dress-and-beige-headscarf-15154998/",
+  "thumb_url": "https://images.pexels.com/photos/15154998/pexels-photo-15154998.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "photographer": "Helmy Zairy",
+  "photographer_url": "https://www.pexels.com/@7lat/",
+  "licence": {
+   "name": "Pexels License",
+   "url": "https://www.pexels.com/license/"
+  },
+  "original_dimensions": "3969x4961",
+  "one_line_reason": "Taupe chiffon hijab with matching blush dress, puff sleeves, soft pale curtain backdrop; native 4:5-ish crop.",
+  "rule_check": "coordinated set YES; hijab drape YES; modest YES (long sleeves, high neck, floor-length); no logos YES",
+  "concerns": "Heavy glam makeup and manicured hand pose; background is curtain with brown sofa edge (crop out); verify no logos at full res."
+ },
+ {
+  "slot_id": "S09",
+  "option": 3,
+  "source": "Pexels",
+  "photo_page_url": "https://www.pexels.com/photo/woman-with-a-beige-hijab-wearing-a-white-dress-9218640/",
+  "thumb_url": "https://images.pexels.com/photos/9218640/pexels-photo-9218640.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "photographer": "PNW Production",
+  "photographer_url": "https://www.pexels.com/@pnw-prod/",
+  "licence": {
+   "name": "Pexels License",
+   "url": "https://www.pexels.com/license/"
+  },
+  "original_dimensions": "4016x6016",
+  "one_line_reason": "Camel chiffon hijab with white broderie dress in bright airy room; soft natural light, drape visible from the side.",
+  "rule_check": "hijab drape YES; modest YES; no logos YES; light warm soft YES",
+  "concerns": "Back/profile view, face not shown; busy interior (desk, plants, floor) not a plain wall; same shoot as S08 options; plain-wall rule not met - fallback only."
+ }
+]

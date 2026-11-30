@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop all: ZAYLORA (redesign prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="main" class="wrap">
+  <!-- 1. Title row -->
+  <div class="title-row"><h1>All pieces</h1></div>
+  <div class="tabs" role="tablist" aria-label="Categories" id="tabs" style="margin-top:24px;margin-bottom:0"></div>
+  <div class="tools-row">
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <button class="cta ghost" id="open-filter" style="min-height:44px;padding:0 24px">Filter</button>
+      <div class="removable" id="applied" aria-label="Applied filters"></div>
+    </div>
+    <div class="muted" id="count" aria-live="polite" style="font-size:14px"></div>
+  </div>
+
+  <!-- 3. Grid -->
+  <div class="grid" id="grid"></div>
+  <div class="undo" id="undo"><p>No pieces match all of these.</p><p style="margin-top:12px"><button class="link" id="undo-btn">Remove the last filter</button></p></div>
+
+  <!-- 4. Closing line -->
+  <p class="muted" style="text-align:center;padding:64px 0 0;font-size:15px">Not sure of your length? <a class="link wa-link" href="#">Ask our stylists on WhatsApp</a></p>
+</main>
+
+<!-- 2. Quiet filter: bottom sheet on phone, right drawer on desktop -->
+<aside class="sheet filter" id="filter" aria-label="Filter">
+  <header><h2>Filter</h2><button class="tool" id="close-filter">Close</button></header>
+  <div class="body">
+    <div class="fgroup"><h3>Sleeve</h3><div class="chips" data-k="sleeve"><button class="chip" aria-pressed="false" data-v="full">Full sleeve</button></div></div>
+    <div class="fgroup"><h3>Length</h3><div class="chips" data-k="length"><button class="chip" aria-pressed="false" data-v="ankle">Ankle</button><button class="chip" aria-pressed="false" data-v="floor">Floor</button><button class="chip" aria-pressed="false" data-v="knee">Knee</button></div></div>
+    <div class="fgroup"><h3>Lining</h3><div class="chips" data-k="lining"><button class="chip" aria-pressed="false" data-v="lined">Lined</button></div></div>
+    <div class="fgroup"><h3>Sheerness</h3><div class="chips" data-k="sheer"><button class="chip" aria-pressed="false" data-v="opaque">Opaque</button><button class="chip" aria-pressed="false" data-v="semi">Semi-sheer</button></div></div>
+  </div>
+  <footer><button class="link" id="clear">Clear all</button><button class="cta" id="show"><span id="show-label">Show 5 pieces</span></button></footer>
+</aside>
+
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const tabs = [['all','All'],['sets','Sets'],['purdah','Purdah'],['overlayers','Overlayers'],['occasion','Occasion']];
+  const labels = {'sleeve:full':'Full sleeve','length:ankle':'Ankle length','length:floor':'Floor length','length:knee':'Knee length','lining:lined':'Lined','sheer:opaque':'Opaque','sheer:semi':'Semi-sheer'};
+  const sel = new Set(); let tab = 'all';
+  const q = new URLSearchParams(location.search);
+  if(q.get('tab')) tab = q.get('tab');
+  (q.get('f')||'').split(',').filter(Boolean).forEach(x => sel.add(x));
+  const map = {sleeve:p=>p.sleeve==='Full sleeve'?'full':null, length:p=>p.length?p.length.toLowerCase():null, lining:p=>p.lining==='Lined'?'lined':null, sheer:p=>p.sheer==='Opaque'?'opaque':(p.sheer==='Semi-sheer'?'semi':null)};
+  const order = []; // for undo
+  function match(p){
+    const groups = {}; sel.forEach(s => { const [k,v] = s.split(':'); (groups[k] = groups[k] || []).push(v); });
+    return Object.entries(groups).every(([k,vs]) => vs.includes(map[k](p)));
+  }
+  const list = () => PRODUCTS.filter(p => (tab==='all' || p.cat===tab) && match(p));
+  function render(){
+    const l = list();
+    document.getElementById('grid').innerHTML = l.map(cardHTML).join('');
+    document.getElementById('undo').style.display = l.length ? 'none' : 'block';
+    document.getElementById('count').textContent = l.length + (l.length === 1 ? ' piece' : ' pieces');
+    document.getElementById('show-label').textContent = 'Show ' + l.length + (l.length === 1 ? ' piece' : ' pieces');
+    document.getElementById('applied').innerHTML = [...sel].map(s => `<button data-r="${s}" aria-label="Remove ${labels[s]}">${labels[s]}</button>`).join('');
+    document.querySelectorAll('#filter .chip').forEach(c => c.setAttribute('aria-pressed', sel.has(c.parentElement.dataset.k + ':' + c.dataset.v)));
+    document.querySelectorAll('#tabs .tab').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab));
+  }
+  const tabEl = document.getElementById('tabs');
+  tabEl.innerHTML = tabs.map(([k,l]) => `<button class="tab" role="tab" data-t="${k}" aria-selected="false">${l}</button>`).join('');
+  tabEl.addEventListener('click', e => { const b = e.target.closest('.tab'); if(b){ tab = b.dataset.t; render(); } });
+  document.getElementById('filter').addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if(!c) return;
+    const key = c.parentElement.dataset.k + ':' + c.dataset.v;
+    if(sel.has(key)){ sel.delete(key); } else { sel.add(key); order.push(key); }
+    render();
+  });
+  document.getElementById('applied').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if(b){ sel.delete(b.dataset.r); render(); } });
+  document.getElementById('undo-btn').addEventListener('click', () => { const last = [...sel].pop(); if(last) sel.delete(last); render(); });
+  document.getElementById('clear').addEventListener('click', () => { sel.clear(); render(); });
+  const open = () => { document.getElementById('filter').classList.add('open'); document.getElementById('overlay').classList.add('open'); };
+  const close = () => { document.getElementById('filter').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); };
+  document.getElementById('open-filter').addEventListener('click', open);
+  document.getElementById('close-filter').addEventListener('click', close);
+  document.getElementById('show').addEventListener('click', close);
+  render();
+});
+</script>
+</body>
+</html>

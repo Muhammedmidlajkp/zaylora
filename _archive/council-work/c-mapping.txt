@@ -1,0 +1,1 @@
+R1=Skeptic R2=Creative R3=Pragmatist R4=Expert

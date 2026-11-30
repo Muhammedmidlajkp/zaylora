@@ -1,0 +1,17 @@
+id,group,page,slot,file_name,ratio,must_show,category_rule,priority
+S01,hero-campaign,home,hero-desktop,hero-desktop,16:9 (min 2400px wide),"Calm scene in window light on plaster/limestone/linen with clear empty zone left or lower third for headline; either a still life of folded fabric/garment or ONE woman in a full-length modest look (long sleeves) from a half-turned or back angle; no text or logos",campaign,P0
+S02,hero-campaign,home,hero-phone,hero-phone,4:5 (min 2000px long side),"Same scene/mood as S01 cropped for phone; subject kept in frame; headline zone lower third",campaign,P0
+S03,hero-campaign,atelier,intro,atelier-intro,16:9,"Quiet atelier moment: hands, fabric, thread, tailoring table or sewing detail in window light; no people required",campaign,P1
+S04,everyday-pleated-sets,home/collection,tile-sets,cat-sets,4:5,"One South Asian or Gulf woman in a full-length kurta set (long sleeves, ankle length, opaque), standing, hands visible, neutral plaster/linen setting",category,P0
+S05,everyday-pleated-sets,home,tile-pleated-set,cat-pleated,4:5,"Pleated co-ord or plisse set, full length, long sleeves, soft light (or garment on hanger/flat on linen if no suitable person)",category,P1
+S06,purdah-overlayers,home/collection,tile-purdah,cat-purdah,4:5,"Abaya-style full-length outer garment on a woman or hanging against plaster; opaque; long sleeves; no religious setting",category,P0
+S07,purdah-overlayers,home/collection,tile-overlayer,cat-overlayer,4:5,"Open or knee-length overlayer/jacket/cape over a full-coverage outfit; long sleeves; calm light",category,P1
+S08,hijabs-khimaars,home/collection,tile-hijabs,cat-hijabs,4:5,"Shoulders-up or half-length, hijab/khimaar fully draped, one woman, plain wall; ONLY slot besides S09 that may show a hijab",category,P0
+S09,hijabs-khimaars,home,hijab-match-set,hijab-match-set,4:5,"A woman in a coordinated set with a matching hijab, drape visible, same light and sweep as S08",category,P1
+S10,occasion,home/collection,tile-occasion,cat-occasion,4:5,"Occasion wear: embellished or rich-fabric full-length anarkali/gown in muted colour, long sleeves, floor length, opaque",category,P1
+S11,craft-fabric-atelier,home,craft-band,craft-hands,4:5,"Hands doing hand embroidery (chikankari-style white-on-white, or block printing) on fabric; real craft, not lace; no faces",craft,P1
+S12,craft-fabric-atelier,pdp/home,fabric-macro-1,fabric-macro-1,1:1,"Fabric macro: cotton/Chanderi/linen weave or embroidery stitch in soft light; shows opacity",fabric,P1
+S13,craft-fabric-atelier,pdp/home,fabric-macro-2,fabric-macro-2,1:1,"Second fabric macro: different fabric (e.g. block print or pleat texture) in same light/grade",fabric,P2
+S14,craft-fabric-atelier,atelier,craft,atelier-craft,4:5,"Tailor's hands, measuring tape, pattern or sewing machine detail; neutral setting; no faces",craft,P2
+S15,craft-fabric-atelier,journal,cover-01,journal-cover-01,1:1,"Still life: folded linen/cotton, thread, scissors or a plaster-and-linen scene; no people",editorial,P2
+S16,craft-fabric-atelier,journal,cover-02,journal-cover-02,1:1,"Still life: folded hijab fabrics in matched colours on linen (no face)",editorial,P2

@@ -1,0 +1,17 @@
+slot_id,web_file,original_file,status,replace_with
+S01,web/hero-desktop.webp,originals/S01_unsplash-photo-1574197635162-68e4b468e4e9.jpg,TEMP,owner shoot
+S02,web/hero-phone.webp,originals/S02_pexels-15679399.jpg,TEMP,owner shoot
+S03,web/atelier-intro.webp,originals/S03_unsplash-photo-1568288796918-03e7d93306bd.jpg,TEMP,owner shoot
+S04,web/cat-sets.webp,originals/S04_pexels-36634909.jpg,TEMP,owner shoot
+S05,web/cat-pleated.webp,originals/S05_pexels-28907989.jpg,TEMP,owner shoot
+S06,web/cat-purdah.webp,originals/S06_unsplash-photo-1752794673269-dc356838c5fd.jpg,TEMP,owner shoot
+S07,web/cat-overlayer.webp,originals/S07_unsplash-photo-1762605135012-56a59a059e60.jpg,TEMP,owner shoot
+S08,web/cat-hijabs.webp,originals/S08_pexels-9218394.jpg,TEMP,owner shoot
+S09,web/hijab-match-set.webp,originals/S09_pexels-40242003.jpg,TEMP,owner shoot
+S10,web/cat-occasion.webp,originals/S10_unsplash-photo-1756483510820-4b9302a27556.jpg,TEMP,owner shoot
+S11,web/craft-hands.webp,originals/S11_pexels-9339396.jpg,TEMP,owner shoot
+S12,web/fabric-macro-1.webp,originals/S12_pexels-7232397.jpg,TEMP,owner shoot
+S13,web/fabric-macro-2.webp,originals/S13_pexels-7087672.jpg,TEMP,owner shoot
+S14,web/atelier-craft.webp,originals/S14_pexels-7778041.jpg,TEMP,owner shoot
+S15,web/journal-cover-01.webp,originals/S15_pexels-7445132.jpg,TEMP,owner shoot
+S16,web/journal-cover-02.webp,originals/S16_pexels-7052157.jpg,TEMP,owner shoot

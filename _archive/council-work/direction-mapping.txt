@@ -1,0 +1,1 @@
+R1=Skeptic(haiku) R2=Expert(opus) R3=Creative(sonnet) R4=Pragmatist(sonnet)

@@ -1,0 +1,308 @@
+[
+  {
+    "slot_id": "S11",
+    "option": 1,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/9339396/",
+    "thumb_url": "https://images.pexels.com/photos/9339396/pexels-photo-9339396.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "Muhammad Khawar Nazir",
+    "photographer_url": "https://www.pexels.com/@drmkhawarnazir/",
+    "original_dimensions": "4032x3024",
+    "one_line_reason": "Hands embroidering white-ish thread on sheer cotton in an embroidery hoop, genuine South Asian hand embroidery, no face.",
+    "rule_check": "real photo; hands only (torso in patterned shirt, face out of frame); no logos; commercial OK; >=2000px",
+    "concerns": "Unverified craft (looks chikan-like but not labelled chikankari); sheer fabric is saturated yellow, off the ivory/champagne palette; slight earphone cable and patterned shirt in frame; consider desaturating/warming grade; landscape so 4:5 crop needed"
+  },
+  {
+    "slot_id": "S11",
+    "option": 2,
+    "source": "Unsplash",
+    "photo_page_url": "https://unsplash.com/photos/hands-sewing-white-fabric-5ZQn_gWKvLE",
+    "thumb_url": "https://images.unsplash.com/photo-1568288796918-03e7d93306bd?w=600&q=80&fm=jpg",
+    "licence": {
+      "name": "Unsplash License",
+      "url": "https://unsplash.com/license"
+    },
+    "photographer": "Elio Santos",
+    "photographer_url": "https://unsplash.com/@eliomendes",
+    "original_dimensions": "not stated on page (CDN serves w=3000, so >=3000px); confirm on download",
+    "one_line_reason": "Macro of weathered hands stitching with white thread on white/grey cotton-linen; matches the white-on-white, calm, tactile mood best.",
+    "rule_check": "real photo; hands only; no logos/text; natural light; commercial OK",
+    "concerns": "Unverified craft: captioned 'Embroidery of Tibaldinho' (Portugal), not chikankari; landscape needs 4:5 crop; cool grey cast, warm-grade needed"
+  },
+  {
+    "slot_id": "S11",
+    "option": 3,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/37619027/",
+    "thumb_url": "https://images.pexels.com/photos/37619027/pexels-photo-37619027.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "Muhammad Khawar Nazir",
+    "photographer_url": "https://www.pexels.com/@drmkhawarnazir/",
+    "original_dimensions": "2252x4000",
+    "one_line_reason": "Hands hand-painting/printing a leaf motif on sheer cotton-like fabric with a stylus; titled hand block printing; portrait, no face.",
+    "rule_check": "real photo; hands only; no logos; commercial OK; >=2000px",
+    "concerns": "Process appears to be brush/stylus dye painting rather than wooden-block stamping (unverified craft); strong yellow cast off-palette; wrist tattoo/bracelet and ring visible"
+  },
+  {
+    "slot_id": "S12",
+    "option": 1,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/7232397/",
+    "thumb_url": "https://images.pexels.com/photos/7232397/pexels-photo-7232397.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "Artem Podrez",
+    "photographer_url": "https://www.pexels.com/@artempodrez/",
+    "original_dimensions": "6144x3456",
+    "one_line_reason": "Soft natural-light macro of crumpled beige linen/cotton with visible slub weave; ideal ivory/champagne/espresso mood.",
+    "rule_check": "real photo; fabric macro; no logos/people; commercial OK; >=2000px",
+    "concerns": "Listed as 'white fabric' but is oatmeal beige linen; landscape, needs 1:1 centre crop; no embroidery/sheer-opacity cue"
+  },
+  {
+    "slot_id": "S12",
+    "option": 2,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/1487713/",
+    "thumb_url": "https://images.pexels.com/photos/1487713/pexels-photo-1487713.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "Engin Akyurt",
+    "photographer_url": "https://www.pexels.com/@enginakyurt/",
+    "original_dimensions": "7680x5120",
+    "one_line_reason": "Fine cotton/linen-lawn weave macro in soft diffuse light, shows lightness and slight translucency.",
+    "rule_check": "real photo; fabric macro; no logos; commercial OK; >=2000px",
+    "concerns": "Pale sage-grey tint, not ivory (warm-grade); fibre unconfirmed; thumbnail of the 'gray textile' listing"
+  },
+  {
+    "slot_id": "S12",
+    "option": 3,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/17734751/",
+    "thumb_url": "https://images.pexels.com/photos/17734751/pexels-photo-17734751.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "Sacha Moreau",
+    "photographer_url": "https://www.pexels.com/@sacha-moreau-334685363/",
+    "original_dimensions": "3802x5703",
+    "one_line_reason": "Slubby textured white cotton/linen weave with a button, very tactile and soft.",
+    "rule_check": "real photo; fabric macro; no logos; commercial OK; >=2000px",
+    "concerns": "Reads cool grey/near-monochrome, needs warm grade; button/garment visible; fibre unconfirmed; portrait needs 1:1 crop"
+  },
+  {
+    "slot_id": "S13",
+    "option": 1,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/7087672/",
+    "thumb_url": "https://images.pexels.com/photos/7087672/pexels-photo-7087672.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "Sandra Filipe",
+    "photographer_url": "https://www.pexels.com/@sandra-filipe-64798/",
+    "original_dimensions": "5641x3761",
+    "one_line_reason": "Sheer white cotton-like drape with soft folds, clearly shows opacity/lightness (different character from S12 weave).",
+    "rule_check": "real photo; fabric macro; no logos/people; commercial OK; >=2000px",
+    "concerns": "Pure cool white, not champagne; fibre unconfirmed; no block print/pleat pattern; very low contrast"
+  },
+  {
+    "slot_id": "S13",
+    "option": 2,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/7533977/",
+    "thumb_url": "https://images.pexels.com/photos/7533977/pexels-photo-7533977.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "amanda cavalcante",
+    "photographer_url": "https://www.pexels.com/@amandaaaaaaaa/",
+    "original_dimensions": "2592x1728",
+    "one_line_reason": "Raw natural cotton with frayed selvedge edge and visible plain weave in warm soft light; good palette fit.",
+    "rule_check": "real photo; fabric macro; no logos; commercial OK; >=2000px",
+    "concerns": "Only just above 2000px on long side (2592); plain weave similar to S12 option 1 so avoid using both; fibre unconfirmed"
+  },
+  {
+    "slot_id": "S13",
+    "option": 3,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/38892118/",
+    "thumb_url": "https://images.pexels.com/photos/38892118/pexels-photo-38892118.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "Binte Kashem Fabiha",
+    "photographer_url": "https://www.pexels.com/@binte-kashem-fabiha-1484551297/",
+    "original_dimensions": "3000x4000",
+    "one_line_reason": "Folded cotton suit-lengths with floral block-style prints on white ground; only real printed-fabric still I found.",
+    "rule_check": "real photo; no people; no logos; commercial OK; >=2000px",
+    "concerns": "Unverified craft: may be screen/machine print rather than true hand block print; saturated yellow/olive/rust off-palette; terracotta vase and leaves in frame; busy, not a macro"
+  },
+  {
+    "slot_id": "S14",
+    "option": 1,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/7778041/",
+    "thumb_url": "https://images.pexels.com/photos/7778041/pexels-photo-7778041.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "Ron Lach",
+    "photographer_url": "https://www.pexels.com/@ron-lach/",
+    "original_dimensions": "4480x6720",
+    "one_line_reason": "Hands pinning ivory muslin toile in warm window light; neutral atelier mood, no face.",
+    "rule_check": "real photo; hands only; no logos; commercial OK; >=2000px",
+    "concerns": "Grey sleeve foreground blur and blurred dark object top; mannequin/person partly in frame (no face)"
+  },
+  {
+    "slot_id": "S14",
+    "option": 2,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/36872625/",
+    "thumb_url": "https://images.pexels.com/photos/36872625/pexels-photo-36872625.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "Anil Ekici",
+    "photographer_url": "https://www.pexels.com/@anil-ekici-2160011954/",
+    "original_dimensions": "4902x3266",
+    "one_line_reason": "Close hands gathering/sewing white cotton gauze with a needle; craft-authentic.",
+    "rule_check": "real photo; hands only; no logos; commercial OK; >=2000px",
+    "concerns": "Weathered, stained hands and strong red-brown skin dominate; not tailor's tools (no tape/pattern); landscape needs 4:5 crop"
+  },
+  {
+    "slot_id": "S14",
+    "option": 3,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/6764914/",
+    "thumb_url": "https://images.pexels.com/photos/6764914/pexels-photo-6764914.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "Tima Miroshnichenko",
+    "photographer_url": "https://www.pexels.com/@tima-miroshnichenko/",
+    "original_dimensions": "3936x2624",
+    "one_line_reason": "Tailor's hands at a workbench with measuring tape and mannequin; clear atelier signal, torso only.",
+    "rule_check": "real photo; face out of frame; no logos; commercial OK; >=2000px",
+    "concerns": "Dark waistcoat and cool fluorescent light, off warm palette; menswear context; landscape needs 4:5 crop; ruler/clutter"
+  },
+  {
+    "slot_id": "S15",
+    "option": 1,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/7445132/",
+    "thumb_url": "https://images.pexels.com/photos/7445132/pexels-photo-7445132.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "Katrin Bolovtsova",
+    "photographer_url": "https://www.pexels.com/@ekaterina-bolovtsova/",
+    "original_dimensions": "3648x5472",
+    "one_line_reason": "Stack of folded linens tied with jute and a cotton boll, soft light, no people.",
+    "rule_check": "real photo; no people; no logos; commercial OK; >=2000px",
+    "concerns": "Cool grey/blue linens; no scissors/thread; portrait needs 1:1 crop"
+  },
+  {
+    "slot_id": "S15",
+    "option": 2,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/4794900/",
+    "thumb_url": "https://images.pexels.com/photos/4794900/pexels-photo-4794900.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "Tima Miroshnichenko",
+    "photographer_url": "https://www.pexels.com/@tima-miroshnichenko/",
+    "original_dimensions": "6000x4000",
+    "one_line_reason": "Folded striped linen towels on a rattan tray with cotton bolls, top-down; warm natural tones.",
+    "rule_check": "real photo; no people; no logos; commercial OK; >=2000px",
+    "concerns": "Strong blue stripes off palette; kitchen-towel feel; landscape needs 1:1 crop; lacks thread/scissors"
+  },
+  {
+    "slot_id": "S15",
+    "option": 3,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/27949565/",
+    "thumb_url": "https://images.pexels.com/photos/27949565/pexels-photo-27949565.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "Olga Volkovitskaia",
+    "photographer_url": "https://www.pexels.com/@olga-volkovitskaia-131638009/",
+    "original_dimensions": "3264x4896",
+    "one_line_reason": "Folded mint cotton with a thread spool and sewing pattern piece, shallow depth, sewing narrative.",
+    "rule_check": "real photo; no people; no logos; commercial OK; >=2000px",
+    "concerns": "Mint green fabric and purple heather with pink ribbon are off palette; dark moody background; shallow focus"
+  },
+  {
+    "slot_id": "S16",
+    "option": 1,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/7052157/",
+    "thumb_url": "https://images.pexels.com/photos/7052157/pexels-photo-7052157.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "Tresia Hoban",
+    "photographer_url": "https://www.pexels.com/@tresiahoban/",
+    "original_dimensions": "2821x2822",
+    "one_line_reason": "Three rolled scarf-like chiffon/jersey fabrics in pink, mauve and grey tied with jute on white cloth; square already.",
+    "rule_check": "real photo; no people; no logos; commercial OK; >=2000px",
+    "concerns": "Not verified as hijabs and rolled not folded; pinks are more saturated than ivory/champagne; 2821px just ok"
+  },
+  {
+    "slot_id": "S16",
+    "option": 2,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/39488902/",
+    "thumb_url": "https://images.pexels.com/photos/39488902/pexels-photo-39488902.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "Dmitriy Steinke",
+    "photographer_url": "https://www.pexels.com/@dmitriy-steinke-559643503/",
+    "original_dimensions": "2268x4032",
+    "one_line_reason": "Three hijab-style jersey/cotton fabrics rolled in sun light (black, olive, camel); no face.",
+    "rule_check": "real photo; no people; no logos; commercial OK; >=2000px",
+    "concerns": "Rolled, not folded, and not on linen; dark black/olive colours; hard sunlight; portrait needs 1:1 crop; hijab identity unverified"
+  },
+  {
+    "slot_id": "S16",
+    "option": 3,
+    "source": "Pexels",
+    "photo_page_url": "https://www.pexels.com/photo/6461401/",
+    "thumb_url": "https://images.pexels.com/photos/6461401/pexels-photo-6461401.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "licence": {
+      "name": "Pexels License",
+      "url": "https://www.pexels.com/license/"
+    },
+    "photographer": "Pavel Danilyuk",
+    "photographer_url": "https://www.pexels.com/@pavel-danilyuk/",
+    "original_dimensions": "5111x3412",
+    "one_line_reason": "Neat stack of folded linens in earthy tones (ivory, blush, terracotta, olive), warm natural light; closest to 'matched colours folded'.",
+    "rule_check": "real photo; no people; no logos; commercial OK; >=2000px",
+    "concerns": "Not hijabs (generic linen yardage); heavy red/olive/mustard saturation; no linen surface under; landscape needs 1:1 crop; fallback: commission or style own hijabs"
+  }
+]

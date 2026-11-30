@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout: ZAYLORA (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="main" class="wrap">
+  <div class="co" id="co">
+    <form id="form" novalidate>
+      <h1>Checkout</h1>
+      <p class="muted" id="region-note"></p>
+
+      <h2><span class="n">1</span>Contact</h2>
+      <div id="contact-in">
+        <div class="field" id="f-mobile"><label for="mobile">Mobile number</label>
+          <input id="mobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel-national">
+          <span class="err">Enter a 10-digit mobile number.</span></div>
+        <div class="otp-row"><button type="button" class="cta ghost" id="send-otp" style="min-height:48px">Send OTP</button>
+          <div class="field" id="f-otp" style="display:none"><label for="otp">OTP</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="6-digit code"><span class="err">That code is not right. Try again.</span></div></div>
+        <p class="hint muted" id="otp-hint" style="font-size:13px;margin-top:8px;display:none">Demo: use code <b>123456</b>.</p>
+        <p class="ok" id="otp-ok" style="display:none;margin-top:8px">✓ Mobile number verified</p>
+      </div>
+      <div id="contact-gulf" style="display:none">
+        <div class="two"><div class="field" id="f-gmobile"><label for="gmobile">Mobile number</label><input id="gmobile" inputmode="tel" placeholder="+971 50 000 0000"><span class="err">Enter your mobile number.</span></div>
+        <div class="field" id="f-gemail"><label for="gemail">Email</label><input id="gemail" type="email" placeholder="you@example.com"><span class="err">Enter a valid email.</span></div></div>
+      </div>
+      <div class="field"><label for="email">Email <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:400">(optional, for your receipt)</span></label><input id="email" type="email" placeholder="you@example.com"></div>
+
+      <h2><span class="n">2</span>Delivery</h2>
+      <div class="field" id="f-name"><label for="name">Full name</label><input id="name" autocomplete="name"><span class="err">Enter your name.</span></div>
+      <div class="field" id="f-addr"><label for="addr">Address</label><input id="addr" autocomplete="street-address" placeholder="House, street, area"><span class="err">Enter your address.</span></div>
+      <div class="two">
+        <div class="field" id="f-pin"><label for="pin" id="pin-label">Pincode</label><input id="pin" inputmode="numeric" maxlength="6" placeholder="6 digits"><span class="hint" id="pin-hint">Demo pincodes: 110001, 400001, 560001, 600001, 226001</span><span class="err">Enter a 6-digit pincode.</span></div>
+        <div class="field" id="f-city"><label for="city">City</label><input id="city"><span class="err">Enter your city.</span></div>
+      </div>
+      <div class="field" id="f-state"><label for="state" id="state-label">State</label><input id="state"><span class="err">Enter your state.</span></div>
+      <div class="pay" role="radiogroup" aria-label="Delivery method">
+        <label class="opt" data-on="true"><input type="radio" name="ship" checked><div><b>Standard delivery</b><span id="ship-note">Free in this demo. Delivery time is shown after you place the order.</span></div></label>
+      </div>
+
+      <h2><span class="n">3</span>Payment</h2>
+      <div class="pay" id="pay" role="radiogroup" aria-label="Payment method">
+        <label class="opt" data-on="true"><input type="radio" name="pay" value="UPI" checked><div><b>UPI</b><span>Pay with any UPI app</span></div></label>
+        <label class="opt" data-on="false"><input type="radio" name="pay" value="Card"><div><b>Card</b><span>Credit or debit card</span></div></label>
+        <label class="opt" data-on="false" id="cod-opt"><input type="radio" name="pay" value="Cash on delivery"><div><b>Cash on delivery</b><span>Pay when your order arrives (India)</span></div></label>
+      </div>
+      <div class="field" id="upi-field" style="margin-top:16px"><label for="upi">UPI ID</label><input id="upi" placeholder="name@bank" value="demo@upi"></div>
+
+      <p style="margin-top:24px"><button type="button" class="link" id="gst-toggle" aria-expanded="false">Add GSTIN (optional)</button></p>
+      <div class="field" id="gst" style="display:none"><label for="gstin">GSTIN</label><input id="gstin" placeholder="15-character GSTIN"></div>
+      <label class="check"><input type="checkbox" id="wa-upd"> <span>Send my order updates on WhatsApp.</span></label>
+
+      <button type="submit" class="cta block" id="place">Place order</button>
+      <p class="muted" style="font-size:13px;margin-top:12px">This is a demo store. No payment is taken and nothing is shipped.</p>
+    </form>
+
+    <aside class="summary" aria-label="Order summary"><h2>Order summary</h2><div id="lines"></div><div id="totals"></div></aside>
+  </div>
+</main>
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const PINS = {'110001':['New Delhi','Delhi'],'400001':['Mumbai','Maharashtra'],'560001':['Bengaluru','Karnataka'],'600001':['Chennai','Tamil Nadu'],'226001':['Lucknow','Uttar Pradesh'],'500001':['Hyderabad','Telangana'],'700001':['Kolkata','West Bengal']};
+  const gulf = () => state.region === 'gulf';
+  const money = n => gulf() ? 'AED ' + Math.round(n / 22.7).toLocaleString('en-US') : inr(n);
+  let verified = false;
+  const $id = id => document.getElementById(id);
+
+  function regionUI(){
+    const g = gulf();
+    $id('region-note').textContent = g ? 'Shipping to the Gulf. Delivery details are confirmed at order time.' : 'Shipping across India.';
+    $id('contact-in').style.display = g ? 'none' : 'block';
+    $id('contact-gulf').style.display = g ? 'block' : 'none';
+    $id('cod-opt').style.display = g ? 'none' : 'flex';
+    $id('pin-label').textContent = g ? 'Postcode (optional)' : 'Pincode';
+    $id('state-label').textContent = g ? 'Emirate / region' : 'State';
+    $id('pin-hint').style.display = g ? 'none' : 'block';
+    $id('gst-toggle').parentElement.style.display = g ? 'none' : 'block';
+    if(g && document.querySelector('[name=pay]:checked').value === 'Cash on delivery') document.querySelector('[name=pay][value=UPI]').click();
+    renderSummary();
+  }
+  function renderSummary(){
+    const L = state.bag;
+    if(!L.length){
+      $id('lines').innerHTML = '<p class="muted" style="margin:12px 0 20px">Your bag is empty.</p><button type="button" class="cta ghost" id="addsample">Add a sample item</button> <a class="link" href="collection.html" style="margin-left:12px">Shop</a>';
+      $id('totals').innerHTML = '';
+      $id('addsample').addEventListener('click', () => { const p = PRODUCTS[2]; state.bag.push({id:p.id,name:p.name,price:p.price,img:p.img,size:'M',length:56,qty:1}); store.set('zay_bag', state.bag); renderBag(); renderSummary(); });
+      return;
+    }
+    $id('lines').innerHTML = L.map(l => `<div class="line-item" style="border-color:#d9cdbd"><img src="img/${l.img}.webp" alt="${l.name}"><div><h4>${l.name}</h4><div class="s">Size ${l.size}${l.length ? ' · Length ' + l.length + ' in' : ''} · Qty ${l.qty}</div></div><div style="font:600 14px var(--sans)">${money(l.price * l.qty)}</div></div>`).join('');
+    const sub = L.reduce((n, l) => n + l.price * l.qty, 0);
+    $id('totals').innerHTML = `<div class="sum-row"><span>Subtotal</span><span>${money(sub)}</span></div><div class="sum-row"><span>Delivery</span><span>Free (demo)</span></div><div class="sum-row t"><span>Total</span><span>${money(sub)}</span></div>`;
+  }
+  document.addEventListener('regionchange', regionUI);
+
+  // OTP
+  $id('send-otp').addEventListener('click', () => {
+    const v = $id('mobile').value.replace(/\D/g, '');
+    $id('f-mobile').classList.toggle('bad', v.length !== 10);
+    if(v.length !== 10) return;
+    $id('f-otp').style.display = 'flex'; $id('otp-hint').style.display = 'block'; $id('otp').focus(); toast('OTP sent (demo code 123456).');
+  });
+  $id('otp').addEventListener('input', e => {
+    const v = e.target.value.replace(/\D/g, ''); e.target.value = v;
+    if(v.length === 6){
+      verified = v === '123456';
+      $id('f-otp').classList.toggle('bad', !verified);
+      $id('otp-ok').style.display = verified ? 'block' : 'none';
+      if(verified){ $id('f-otp').style.display = 'none'; $id('otp-hint').style.display = 'none'; $id('send-otp').style.display = 'none'; }
+    }
+  });
+  // pincode auto-fill
+  $id('pin').addEventListener('input', e => {
+    const v = e.target.value.replace(/\D/g, ''); e.target.value = v;
+    if(!gulf() && v.length === 6){
+      if(PINS[v]){ $id('city').value = PINS[v][0]; $id('state').value = PINS[v][1]; $id('f-pin').classList.remove('bad'); $id('pin-hint').textContent = '✓ City and state filled in'; }
+      else { $id('pin-hint').textContent = 'We could not find that pincode in the demo. Type your city and state.'; }
+    }
+  });
+  // payment options
+  document.querySelectorAll('[name=pay]').forEach(r => r.addEventListener('change', () => {
+    document.querySelectorAll('#pay .opt').forEach(o => o.dataset.on = o.querySelector('input').checked);
+    $id('upi-field').style.display = r.value === 'UPI' && r.checked ? 'flex' : 'none';
+  }));
+  $id('gst-toggle').addEventListener('click', e => { const o = $id('gst').style.display === 'none'; $id('gst').style.display = o ? 'flex' : 'none'; e.target.setAttribute('aria-expanded', o); });
+
+  // submit
+  $id('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = (id, cond) => { $id(id).classList.toggle('bad', !cond); return cond; };
+    let ok = true;
+    if(!state.bag.length){ toast('Add something to your bag first.'); return; }
+    if(gulf()){ ok = bad('f-gmobile', $id('gmobile').value.trim().length > 5) & ok; ok = bad('f-gemail', /\S+@\S+\.\S+/.test($id('gemail').value)) & ok; }
+    else { ok = bad('f-mobile', verified) & ok; if(!verified) $id('f-mobile').querySelector('.err').textContent = 'Verify your mobile number with the OTP.'; }
+    ok = bad('f-name', $id('name').value.trim().length > 1) & ok;
+    ok = bad('f-addr', $id('addr').value.trim().length > 3) & ok;
+    ok = bad('f-city', $id('city').value.trim().length > 1) & ok;
+    ok = bad('f-state', $id('state').value.trim().length > 1) & ok;
+    if(!gulf()) ok = bad('f-pin', $id('pin').value.length === 6) & ok;
+    if(!ok){ const f = document.querySelector('.field.bad'); f && f.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    const sub = state.bag.reduce((n, l) => n + l.price * l.qty, 0);
+    const orders = store.get('zay_orders', []);
+    const num = 'ZAY-' + (100000 + Math.floor(Math.random() * 899999));
+    orders.unshift({num, date: new Date().toISOString(), items: state.bag, total: sub, region: state.region, pay: document.querySelector('[name=pay]:checked').value, name: $id('name').value, city: $id('city').value, wa: $id('wa-upd').checked, status: 0});
+    store.set('zay_orders', orders); store.set('zay_bag', []); state.bag = [];
+    location.href = 'confirmation.html?o=' + num;
+  });
+  regionUI();
+});
+</script>
+</body>
+</html>

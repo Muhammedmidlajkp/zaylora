@@ -1,0 +1,155 @@
+[
+ {
+  "slot_id": "S01",
+  "option": 1,
+  "source": "Unsplash",
+  "photo_page_url": "https://unsplash.com/photos/white-curtain-qMYhrV18sTU",
+  "thumb_url": "https://images.unsplash.com/photo-1574197635162-68e4b468e4e9?w=600&q=70&fm=jpg",
+  "photographer": "Jonathan Borba",
+  "photographer_url": "https://unsplash.com/@jonathanborba",
+  "licence": {
+   "name": "Unsplash License (free commercial use)",
+   "url": "https://unsplash.com/license"
+  },
+  "original_dimensions": "not stated on page (page serves w=3000; verify on download)",
+  "one_line_reason": "Sheer curtain beside a paned window in warm soft light, quiet and still, no people; large calm areas for a headline.",
+  "rule_check": "Real photo; no people; no text/logos; warm ivory/champagne; neutral interior; not religious. Portrait original, needs 16:9 crop.",
+  "concerns": "Portrait orientation so 16:9 crop loses height; window bars are busy on the right; original size unverified (need >=2400 wide). Curtain is a still life stand-in, not a garment."
+ },
+ {
+  "slot_id": "S01",
+  "option": 2,
+  "source": "Pexels",
+  "photo_page_url": "https://www.pexels.com/photo/rack-with-linen-clothing-18797320/",
+  "thumb_url": "https://images.pexels.com/photos/18797320/pexels-photo-18797320.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "photographer": "Rumeysa Demir",
+  "photographer_url": "https://www.pexels.com/@nerosable/",
+  "licence": {
+   "name": "Pexels License (free commercial use)",
+   "url": "https://www.pexels.com/license/"
+  },
+  "original_dimensions": "3024x4032",
+  "one_line_reason": "Taupe long-sleeve loose abayas/kaftans on a pale wooden rack against plaster-look wall; real modest garments, soft light.",
+  "rule_check": "Real photo; garments modest, opaque, long sleeves; neutral wall/wood; no logos/text; taupe-champagne mood.",
+  "concerns": "Portrait; 16:9 crop gives only ~2.3k-wide-ish usable region (3024 wide, OK for 2400 but tight); fake eucalyptus plant and baskets add clutter; light is flat rather than directional."
+ },
+ {
+  "slot_id": "S01",
+  "option": 3,
+  "source": "Pexels",
+  "photo_page_url": "https://www.pexels.com/photo/white-and-brown-window-curtain-7114134/",
+  "thumb_url": "https://images.pexels.com/photos/7114134/pexels-photo-7114134.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "photographer": "cottonbro studio",
+  "photographer_url": "https://www.pexels.com/@cottonbro/",
+  "licence": {
+   "name": "Pexels License (free commercial use)",
+   "url": "https://www.pexels.com/license/"
+  },
+  "original_dimensions": "6082x4055",
+  "one_line_reason": "Native landscape: sun through white and honey linen curtains; warm, calm, abundant crop room.",
+  "rule_check": "Real photo; no people; no text; landscape 3:2 at 6082px; warm natural light.",
+  "concerns": "Honey/amber is more saturated than ivory-champagne palette (grade down); curtains rather than garment; busy vertical folds make headline legibility need an overlay."
+ },
+ {
+  "slot_id": "S02",
+  "option": 1,
+  "source": "Pexels",
+  "photo_page_url": "https://www.pexels.com/photo/beige-wrinkled-fabric-15679399/",
+  "thumb_url": "https://images.pexels.com/photos/15679399/pexels-photo-15679399.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "photographer": "Lisett Kruusimae",
+  "photographer_url": "https://www.pexels.com/@lisettkruusimae/",
+  "licence": {
+   "name": "Pexels License (free commercial use)",
+   "url": "https://www.pexels.com/license/"
+  },
+  "original_dimensions": "5464x8192",
+  "one_line_reason": "Portrait beige linen hung in soft warm light; subtle drape, perfectly on palette, gives lots of quiet space for a lower-third headline.",
+  "rule_check": "Real photo; no people; no text/logos; champagne/beige; huge resolution; native portrait for 4:5.",
+  "concerns": "Pure fabric texture (no garment), hero may feel flat; pairs with S01 option 1/3 only loosely as 'same scene'."
+ },
+ {
+  "slot_id": "S02",
+  "option": 2,
+  "source": "Pexels",
+  "photo_page_url": "https://www.pexels.com/photo/bathrobes-hanging-on-a-wooden-rack-27135366/",
+  "thumb_url": "https://images.pexels.com/photos/27135366/pexels-photo-27135366.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "photographer": "Abrar (Arabic-script profile; handle @abrar)",
+  "photographer_url": "https://www.pexels.com/@abrar/",
+  "licence": {
+   "name": "Pexels License (free commercial use)",
+   "url": "https://www.pexels.com/license/"
+  },
+  "original_dimensions": "3024x4032",
+  "one_line_reason": "Window sunlight casting shadow lines on a plaster-look wall, pale linen-tone robes on a wooden rack; very warm, calm, 3:4 portrait.",
+  "rule_check": "Real photo; no people; no text/logos; warm neutral palette; empty upper-left wall for headline.",
+  "concerns": "Garment is a waffle bathrobe (spa, not modest fashion) - acceptable only as mood still life; rolling wheel and slippers/towel at bottom need cropping."
+ },
+ {
+  "slot_id": "S02",
+  "option": 3,
+  "source": "Pexels",
+  "photo_page_url": "https://www.pexels.com/photo/elegant-woman-in-beige-traditional-dress-29188565/",
+  "thumb_url": "https://images.pexels.com/photos/29188565/pexels-photo-29188565.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "photographer": "Qalanjos Fashions - Online Abaya Store",
+  "photographer_url": "https://www.pexels.com/@qalanjos-fashions-online-abaya-store-673551486/",
+  "licence": {
+   "name": "Pexels License (free commercial use)",
+   "url": "https://www.pexels.com/license/"
+  },
+  "original_dimensions": "2400x3600",
+  "one_line_reason": "Only person-option found: South Asian/Gulf-appearing woman in beige abaya + hood, window-shadow on pale wall, champagne palette.",
+  "rule_check": "Real photo; full length, long sleeves, headscarf; beige/champagne; no logos/text; no religious setting.",
+  "concerns": "Outer layer is chiffon (semi-sheer) over satin dress; beaded embroidery and feather cuffs, clear heels; front-facing not half-turned; studio rather than natural window light; barely meets 2000px (2400x3600) - use only if client accepts."
+ },
+ {
+  "slot_id": "S03",
+  "option": 1,
+  "source": "Unsplash",
+  "photo_page_url": "https://unsplash.com/photos/hands-sewing-white-fabric-5ZQn_gWKvLE",
+  "thumb_url": "https://images.unsplash.com/photo-1568288796918-03e7d93306bd?w=600&q=70&fm=jpg",
+  "photographer": "Elio Santos",
+  "photographer_url": "https://unsplash.com/@eliomendes",
+  "licence": {
+   "name": "Unsplash License (free commercial use)",
+   "url": "https://unsplash.com/license"
+  },
+  "original_dimensions": "not stated on page (page serves w=3000; verify on download)",
+  "one_line_reason": "Landscape macro of hands hand-stitching pale linen in warm window light; authentic atelier craft moment.",
+  "rule_check": "Real photo; hands only; no text/logos; warm light; landscape.",
+  "concerns": "Weathered hands (not clearly South Asian/Gulf; brief says no people required); tight macro with little empty headline space; original size unverified."
+ },
+ {
+  "slot_id": "S03",
+  "option": 2,
+  "source": "Pexels",
+  "photo_page_url": "https://www.pexels.com/photo/person-holding-sewing-thread-9850819/",
+  "thumb_url": "https://images.pexels.com/photos/9850819/pexels-photo-9850819.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "photographer": "Ron Lach",
+  "photographer_url": "https://www.pexels.com/@ron-lach/",
+  "licence": {
+   "name": "Pexels License (free commercial use)",
+   "url": "https://www.pexels.com/license/"
+  },
+  "original_dimensions": "6240x4160",
+  "one_line_reason": "Landscape flat-lay of thread spools on natural linen, hand reaching in; large empty area on the right for headline text.",
+  "rule_check": "Real photo; neutral linen backdrop; no logos/text; landscape 3:2 at 6240px; soft light.",
+  "concerns": "Spools are orange/yellow accents (stronger than palette); hand is a dark-skinned hand (not South Asian/Gulf); overhead flat-lay rather than window light."
+ },
+ {
+  "slot_id": "S03",
+  "option": 3,
+  "source": "Pexels",
+  "photo_page_url": "https://www.pexels.com/photo/close-up-shot-of-a-person-holding-sewing-threads-7998346/",
+  "thumb_url": "https://images.pexels.com/photos/7998346/pexels-photo-7998346.jpeg?auto=compress&cs=tinysrgb&w=600",
+  "photographer": "Los Muertos Crew (handle cristian-rojas)",
+  "photographer_url": "https://www.pexels.com/@cristian-rojas/",
+  "licence": {
+   "name": "Pexels License (free commercial use)",
+   "url": "https://www.pexels.com/license/"
+  },
+  "original_dimensions": "3565x5348",
+  "one_line_reason": "Bright airy atelier: hand threading an industrial machine against white wall with wooden shelf, soft window-like light.",
+  "rule_check": "Real photo; hand only; no text/logos; neutral white/wood; very high resolution.",
+  "concerns": "Portrait (needs 16:9 crop, subject would be cropped); machine is cool grey/clinical vs warm palette; hand is fair-skinned; small yellow thread accent."
+ }
+]

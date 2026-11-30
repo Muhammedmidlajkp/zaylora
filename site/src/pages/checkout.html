@@ -1,0 +1,58 @@
+---
+title: Checkout
+desc: Secure checkout for ZAYLORA orders. Pay by UPI, card or cash on delivery in India.
+noindex: yes
+---
+<main id="main" class="wrap">
+  <div class="co" id="co">
+    <form id="form" novalidate>
+      <h1>Checkout</h1>
+      <p class="muted" id="region-note"></p>
+
+      <h2><span class="n">1</span>Contact</h2>
+      <div id="contact-in">
+        <div class="field" id="f-mobile"><label for="mobile">Mobile number</label>
+          <input id="mobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel-national">
+          <span class="err">Enter a 10-digit mobile number.</span></div>
+        <div class="otp-row"><button type="button" class="cta ghost" id="send-otp" style="min-height:48px">Send OTP</button>
+          <div class="field" id="f-otp" style="display:none"><label for="otp">OTP</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="6-digit code"><span class="err">That code is not right. Try again.</span></div></div>
+        <p class="hint muted" id="otp-hint" data-demo style="font-size:13px;margin-top:8px;display:none">Demo: use code <b>123456</b>.</p>
+        <p class="ok" id="otp-ok" style="display:none;margin-top:8px">✓ Mobile number verified</p>
+      </div>
+      <div id="contact-gulf" style="display:none">
+        <div class="two"><div class="field" id="f-gmobile"><label for="gmobile">Mobile number</label><input id="gmobile" inputmode="tel" placeholder="+971 50 000 0000"><span class="err">Enter your mobile number.</span></div>
+        <div class="field" id="f-gemail"><label for="gemail">Email</label><input id="gemail" type="email" placeholder="you@example.com"><span class="err">Enter a valid email.</span></div></div>
+      </div>
+      <div class="field"><label for="email">Email <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:400">(optional, for your receipt)</span></label><input id="email" type="email" placeholder="you@example.com"></div>
+
+      <h2><span class="n">2</span>Delivery</h2>
+      <div class="field" id="f-name"><label for="name">Full name</label><input id="name" autocomplete="name"><span class="err">Enter your name.</span></div>
+      <div class="field" id="f-addr"><label for="addr">Address</label><input id="addr" autocomplete="street-address" placeholder="House, street, area"><span class="err">Enter your address.</span></div>
+      <div class="two">
+        <div class="field" id="f-pin"><label for="pin" id="pin-label">Pincode</label><input id="pin" inputmode="numeric" maxlength="6" placeholder="6 digits"><span class="hint" id="pin-hint">Your city and state are filled in for you.</span><span class="err">Enter a 6-digit pincode.</span></div>
+        <div class="field" id="f-city"><label for="city">City</label><input id="city"><span class="err">Enter your city.</span></div>
+      </div>
+      <div class="field" id="f-state"><label for="state" id="state-label">State</label><input id="state"><span class="err">Enter your state.</span></div>
+      <div class="pay" role="radiogroup" aria-label="Delivery method">
+        <label class="opt" data-on="true"><input type="radio" name="ship" checked><div><b>Standard delivery</b><span id="ship-note">Delivery details are confirmed after you place the order.</span></div></label>
+      </div>
+
+      <h2><span class="n">3</span>Payment</h2>
+      <div class="pay" id="pay" role="radiogroup" aria-label="Payment method">
+        <label class="opt" data-on="true"><input type="radio" name="pay" value="UPI" checked><div><b>UPI</b><span>Pay with any UPI app</span></div></label>
+        <label class="opt" data-on="false"><input type="radio" name="pay" value="Card"><div><b>Card</b><span>Credit or debit card</span></div></label>
+        <label class="opt" data-on="false" id="cod-opt"><input type="radio" name="pay" value="Cash on delivery"><div><b>Cash on delivery</b><span>Pay when your order arrives (India)</span></div></label>
+      </div>
+      <div class="field" id="upi-field" style="margin-top:16px"><label for="upi">UPI ID</label><input id="upi" placeholder="name@bank" value="demo@upi"></div>
+
+      <p style="margin-top:24px"><button type="button" class="link" id="gst-toggle" aria-expanded="false">Add GSTIN (optional)</button></p>
+      <div class="field" id="gst" style="display:none"><label for="gstin">GSTIN</label><input id="gstin" placeholder="15-character GSTIN"></div>
+      <label class="check"><input type="checkbox" id="wa-upd"> <span>Send my order updates on WhatsApp.</span></label>
+
+      <button type="submit" class="cta block" id="place">Place order</button>
+      <p class="muted" data-demo style="font-size:13px;margin-top:12px">This is a demo store. No payment is taken and nothing is shipped.</p>
+    </form>
+
+    <aside class="summary" aria-label="Order summary"><h2>Order summary</h2><div id="lines"></div><div id="totals"></div></aside>
+  </div>
+</main>

@@ -1,0 +1,51 @@
+---
+title: Shop the piece
+desc: Choose your size and length. Coverage details for every ZAYLORA piece.
+noindex: no
+---
+<main id="main" class="wrap">
+  <div class="pdp" id="pdp">
+    <div class="gallery" id="gallery" aria-label="Product images"></div>
+
+    <div class="buy" id="buy">
+      <div class="crumb" id="crumb"><a href="collection.html">All pieces</a></div>
+      <h1 id="p-name">Loading</h1>
+      <div class="price" id="p-price"></div>
+
+      <div class="row-label"><span>Colour</span><span class="muted txt" id="p-colour-name"></span></div>
+      <div class="swatches swatches-pdp" id="p-swatch"></div>
+
+      <div id="fit">
+        <div class="row-label"><span>Size</span><a href="#fit-guide" id="guide-link">Size guide</a></div>
+        <div class="sizes" id="sizes" role="group" aria-label="Size"></div>
+
+        <div id="len-block" hidden>
+          <div class="row-label"><span>Length (inches)</span><span class="muted txt" id="len-sel">Choose a length</span></div>
+          <div class="ruler" role="group" aria-label="Length in inches">
+            <div class="line"></div>
+            <div class="ticks" id="ticks"></div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="cta block" id="add" disabled>Select a size</button>
+      <a class="link mt16" id="wa" href="#">Ask about fit on WhatsApp</a>
+      <div class="save"><button type="button" class="link" id="save" aria-pressed="false">Save for later</button></div>
+
+      <dl class="facts" id="facts" aria-label="Coverage facts"></dl>
+
+      <div class="deliv" id="deliv"><span class="diamond"></span><span id="deliv-text"></span></div>
+
+      <div class="acc">
+        <details><summary>Fabric and care</summary><p>Fabric and care details are added with each piece's product data.</p></details>
+        <details id="fit-guide"><summary>Size and length guide</summary><p id="guide-text"></p></details>
+        <details><summary>Delivery and exchanges</summary><p id="deliv-more"></p></details>
+      </div>
+    </div>
+  </div>
+
+  <section class="wear" aria-labelledby="wear-h">
+    <div class="sec-head"><h2 id="wear-h">Wear it with</h2></div>
+    <div class="grid grid-2" id="wear"></div>
+  </section>
+</main>

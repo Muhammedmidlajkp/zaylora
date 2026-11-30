@@ -1,0 +1,104 @@
+[
+ {
+  "slot_id": "S06",
+  "option": 1,
+  "source": "Unsplash",
+  "photo_page_url": "https://unsplash.com/photos/vrQAE65t7Hg",
+  "thumb_url": "https://images.unsplash.com/photo-1752794673269-dc356838c5fd?w=600&q=70&fm=jpg",
+  "photographer": "Abdul Raheem Kannath",
+  "photographer_url": "https://unsplash.com/@raheemblacksnows",
+  "licence": {
+   "name": "Unsplash License",
+   "url": "https://unsplash.com/license"
+  },
+  "original_dimensions": "3983x5975 (CDN-measured; Sony A7III)",
+  "one_line_reason": "Full-length stone/champagne abaya with hood-scarf on white plaster; calm, on-palette, zero clutter.",
+  "rule_check": "Real photo; opaque long-sleeve full-length; Gulf/Middle-East woman; soft natural light; no logos/text; no religious setting; not a duplicate across slots",
+  "concerns": "Studio-bright rather than golden light; floor is grey; slight heels visible; 2:3 crop needed for 4:5 (plenty of room)."
+ },
+ {
+  "slot_id": "S06",
+  "option": 2,
+  "source": "Unsplash",
+  "photo_page_url": "https://unsplash.com/photos/_0jOfN-YiN0",
+  "thumb_url": "https://images.unsplash.com/photo-1760083545495-b297b1690672?w=600&q=70&fm=jpg",
+  "photographer": "Abayas Boutique",
+  "photographer_url": "https://unsplash.com/@abayasboutique",
+  "licence": {
+   "name": "Unsplash License",
+   "url": "https://unsplash.com/license"
+  },
+  "original_dimensions": "2456x4096 (CDN-measured)",
+  "one_line_reason": "Champagne-beige embroidered abaya, face cropped out so garment leads; matches ivory/champagne palette.",
+  "rule_check": "Real photo; opaque long-sleeve full-length; Gulf/Middle-East woman; soft natural light; no logos/text; no religious setting; not a duplicate across slots",
+  "concerns": "Brand-seller shoot (embroidery detail, bow sandal); model face cropped at top; white seamless studio; slightly bright/low-contrast; 4:5 crop will cut hem/feet."
+ },
+ {
+  "slot_id": "S06",
+  "option": 3,
+  "source": "Unsplash",
+  "photo_page_url": "https://unsplash.com/photos/H2542Od5u3M",
+  "thumb_url": "https://images.unsplash.com/photo-1752794674824-865d28b67680?w=600&q=70&fm=jpg",
+  "photographer": "Abdul Raheem Kannath",
+  "photographer_url": "https://unsplash.com/@raheemblacksnows",
+  "licence": {
+   "name": "Unsplash License",
+   "url": "https://unsplash.com/license"
+  },
+  "original_dimensions": "4000x6000 (CDN-measured; Sony A7III)",
+  "one_line_reason": "Same stone abaya as option 1 in a close three-quarter crop with soft fabric ribbing visible.",
+  "rule_check": "Real photo; opaque long-sleeve full-length; Gulf/Middle-East woman; soft natural light; no logos/text; no religious setting; not a duplicate across slots",
+  "concerns": "Same garment/shoot as option 1 (do not use both); hand raised to head; tight crop shows only upper body so not a full-length read."
+ },
+ {
+  "slot_id": "S07",
+  "option": 1,
+  "source": "Unsplash",
+  "photo_page_url": "https://unsplash.com/photos/2O2cXJemDmo",
+  "thumb_url": "https://images.unsplash.com/photo-1762605135012-56a59a059e60?w=600&q=70&fm=jpg",
+  "photographer": "Mina Rad",
+  "photographer_url": "https://unsplash.com/@miinrad",
+  "licence": {
+   "name": "Unsplash License",
+   "url": "https://unsplash.com/license"
+  },
+  "original_dimensions": "4101x6000 (CDN-measured; Sony A7R III)",
+  "one_line_reason": "Open taupe/camel overlayer, belted, over matching dress; plaster wall and sand-coloured steps: ideal palette.",
+  "rule_check": "Real photo; open full-length overlayer over full coverage, long sleeves; Gulf/Middle-East woman; soft natural light; no logos/text; no religious setting; not a duplicate across slots",
+  "concerns": "Heels and black belt; hijab shown as tulle veil, hair partly visible; steps dominate lower third (portrait crop works)."
+ },
+ {
+  "slot_id": "S07",
+  "option": 2,
+  "source": "Unsplash",
+  "photo_page_url": "https://unsplash.com/photos/3sq6JTkxvN0",
+  "thumb_url": "https://images.unsplash.com/photo-1762605135326-5c4bcc5ef006?w=600&q=70&fm=jpg",
+  "photographer": "Mina Rad",
+  "photographer_url": "https://unsplash.com/@miinrad",
+  "licence": {
+   "name": "Unsplash License",
+   "url": "https://unsplash.com/license"
+  },
+  "original_dimensions": "4233x6000 (CDN-measured; Sony A7R III)",
+  "one_line_reason": "Open navy herringbone overlayer on a beige dress in a whitewashed courtyard with pottery niches; strong editorial.",
+  "rule_check": "Real photo; open full-length overlayer over full coverage, long sleeves; Gulf/Middle-East woman; soft natural light; no logos/text; no religious setting; not a duplicate across slots",
+  "concerns": "Navy is off the ivory/champagne mood; background props (pots, palm thatch, lantern) busy; hair partly visible under veil."
+ },
+ {
+  "slot_id": "S07",
+  "option": 3,
+  "source": "Unsplash",
+  "photo_page_url": "https://unsplash.com/photos/adOqgac8v6U",
+  "thumb_url": "https://images.unsplash.com/photo-1762605135376-ae5af70a5628?w=600&q=70&fm=jpg",
+  "photographer": "Mina Rad",
+  "photographer_url": "https://unsplash.com/@miinrad",
+  "licence": {
+   "name": "Unsplash License",
+   "url": "https://unsplash.com/license"
+  },
+  "original_dimensions": "4329x6000 (CDN-measured; Sony A7R III)",
+  "one_line_reason": "Two women in open champagne and mocha overlayers under a plaster arch with sheer curtain; warm and calm.",
+  "rule_check": "Real photo; open full-length overlayers over full coverage, long sleeves; Gulf/Middle-East woman; soft natural light; no logos/text; no religious setting; not a duplicate across slots",
+  "concerns": "Two models (cropping to one is tight); curtain behind is sheer (background only, not garment); pearl necklaces; slightly cool grey floor."
+ }
+]

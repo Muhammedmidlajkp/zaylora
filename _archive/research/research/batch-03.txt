@@ -1,0 +1,10 @@
+Prada | https://www.prada.com/ | ecommerce
+Chloé | https://www.chloe.com/ | ecommerce
+Loewe | https://www.loewe.com/ | ecommerce
+Maison Alaïa | https://maison-alaia.com/ | ecommerce
+Stella McCartney | https://www.stellamccartney.com/ | ecommerce
+Mansur Gavriel | https://mansurgavriel.com/ | ecommerce
+Everlane | https://www.everlane.com/ | ecommerce
+Cult Gaia | https://cultgaia.com/ | ecommerce
+A.P.C. | https://www.apc.fr/ | ecommerce
+Margaret Howell | https://www.margarethowell.co.uk/ | ecommerce

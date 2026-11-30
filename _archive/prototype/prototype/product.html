@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehr Pleated Purdah: ZAYLORA (redesign prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="main" class="wrap">
+  <div class="pdp">
+    <div class="gallery" aria-label="Product images">
+      <img class="big r45" src="img/cat-purdah.webp" alt="Mehr Pleated Purdah, full length, front">
+      <img class="r11" src="img/fabric-macro-1.webp" alt="Fabric detail" loading="lazy">
+      <img class="r11" src="img/fabric-macro-2.webp" alt="Fabric detail, second view" loading="lazy">
+    </div>
+
+    <div class="buy" id="buy">
+      <div class="crumb"><a href="collection.html">All pieces</a> / <a href="collection.html?tab=purdah">Purdah</a></div>
+      <h1>Mehr Pleated Purdah</h1>
+      <div class="price">₹3,990</div>
+
+      <div class="row-label"><span>Colour</span><span class="muted" style="letter-spacing:0;text-transform:none;font-weight:500">Stone</span></div>
+      <div class="swatches" style="margin:0 0 8px"><button class="sw" style="background:#CFC3B4" aria-pressed="true" aria-label="Stone"></button></div>
+
+      <div id="fit">
+        <div class="row-label"><span>Size</span><a href="#fit-guide" id="guide-link">Size guide</a></div>
+        <div class="sizes" id="sizes" role="group" aria-label="Size"></div>
+
+        <div class="row-label"><span>Length (inches)</span><span class="muted" id="len-sel" style="letter-spacing:0;text-transform:none;font-weight:500">Choose a length</span></div>
+        <div class="ruler" role="group" aria-label="Length in inches">
+          <div class="line"></div>
+          <div class="ticks" id="ticks"></div>
+        </div>
+      </div>
+
+      <button class="cta block" id="add" disabled>Select size and length</button>
+      <a class="link" id="wa" href="#" style="margin-top:16px">Ask about fit on WhatsApp</a>
+      <div class="save"><button class="link" id="save" aria-pressed="false">Save for later</button></div>
+
+      <dl class="facts" aria-label="Coverage facts">
+        <div><dt>Length</dt><dd>Full length</dd></div>
+        <div><dt>Style</dt><dd>Pleated</dd></div>
+        <div><dt>Closure</dt><dd>Snap front</dd></div>
+      </dl>
+
+      <div class="deliv" id="deliv"><span class="diamond"></span><span id="deliv-text"></span></div>
+
+      <div style="margin-top:24px">
+        <details><summary>Fabric and care</summary><p>Fabric and care details are added with each piece's product data.</p></details>
+        <details id="fit-guide"><summary>Size and length guide</summary><p>Choose your usual size, then the length that reaches your ankle. Purdah lengths run 52 to 58 inches. Unsure? Message our stylists on WhatsApp and we will help you pick.</p></details>
+        <details><summary>Delivery and exchanges</summary><p>Cash on delivery across India and easy exchanges if the size or length is not right. Full terms are shown here once confirmed.</p></details>
+      </div>
+    </div>
+  </div>
+
+  <section style="padding-bottom:var(--sec)" aria-labelledby="wear-h">
+    <div class="sec-head"><h2 id="wear-h" style="font:500 32px/1.15 var(--serif)">Wear it with</h2></div>
+    <div class="grid" id="wear" style="grid-template-columns:repeat(2,1fr)"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const p = PRODUCTS.find(x => x.id === 'mehr');
+  let size = null, len = null;
+  const sizes = ['XS','S','M','L','XL'], lens = [52,54,56,58];
+  const sizesEl = document.getElementById('sizes'), ticks = document.getElementById('ticks'), add = document.getElementById('add'), wa = document.getElementById('wa');
+  sizesEl.innerHTML = sizes.map(s => `<button class="chip" aria-pressed="false" data-s="${s}">${s}</button>`).join('');
+  ticks.innerHTML = lens.map(l => `<button class="tick" aria-pressed="false" data-l="${l}" aria-label="${l} inches"><i></i><span>${l}"</span></button>`).join('');
+  function update(){
+    sizesEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.s === size));
+    ticks.querySelectorAll('.tick').forEach(t => t.setAttribute('aria-pressed', +t.dataset.l === len));
+    document.getElementById('len-sel').textContent = len ? len + ' in' : 'Choose a length';
+    add.disabled = !(size && len);
+    add.textContent = !size && !len ? 'Select size and length' : (!size ? 'Select a size' : (!len ? 'Select a length' : 'Add to bag'));
+    const msg = `Hi ZAYLORA, I'm looking at the Mehr Pleated Purdah${size ? ', size ' + size : ''}${len ? ', length ' + len + ' in' : ''}. Can you help me with fit?`;
+    wa.href = waLink(msg); wa.target = '_blank'; wa.rel = 'noopener';
+    const st = document.getElementById('sticky'); st.hidden = false; st.innerHTML = `<div><div style="font:500 18px var(--serif)">Mehr Pleated Purdah</div><div class="muted" style="font-size:13px">₹3,990</div></div><button class="cta" id="add2" ${add.disabled ? 'disabled' : ''}>${add.textContent}</button>`;
+    document.getElementById('add2').addEventListener('click', doAdd);
+  }
+  function doAdd(){ if(!(size && len)) { document.getElementById('buy').scrollIntoView({behavior:'smooth'}); toast('Choose a size and a length first.'); return; } addToBag(p, size, len); }
+  sizesEl.addEventListener('click', e => { const c = e.target.closest('.chip'); if(c){ size = c.dataset.s; update(); } });
+  ticks.addEventListener('click', e => { const t = e.target.closest('.tick'); if(t){ len = +t.dataset.l; update(); } });
+  add.addEventListener('click', doAdd);
+  
+  const sv = document.getElementById('save');
+  const paintSave = () => { const on = store.get('zay_wish', []).includes('mehr'); sv.setAttribute('aria-pressed', on); sv.textContent = on ? 'Saved' : 'Save for later'; };
+  sv.addEventListener('click', () => { let W = store.get('zay_wish', []); W = W.includes('mehr') ? W.filter(x => x !== 'mehr') : [...W, 'mehr']; store.set('zay_wish', W); paintSave(); });
+  paintSave();
+  document.getElementById('guide-link').addEventListener('click', e => { e.preventDefault(); const d = document.getElementById('fit-guide'); d.open = true; d.scrollIntoView({behavior:'smooth', block:'center'}); });
+  function deliv(){ document.getElementById('deliv-text').textContent = state.region === 'india' ? 'Cash on delivery available. Delivered across India.' : 'Delivery to the Gulf: details are shown at checkout.'; }
+  deliv(); document.addEventListener('regionchange', deliv);
+  document.getElementById('wear').innerHTML = [PRODUCTS.find(x => x.id === 'safa'), PRODUCTS.find(x => x.id === 'noor')].map(cardHTML).join('');
+  update();
+});
+</script>
+</body>
+</html>
