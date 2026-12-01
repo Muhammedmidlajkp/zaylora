@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['build', 'node_modules', '.react-router', 'reference-shots', 'current-shots', 'public', 'playwright-report', 'test-results', '.lighthouseci'] },
+  { ignores: ['build', 'build-*', 'current-*', 'visual-diff-*', 'node_modules', '.react-router', 'reference-shots', 'current-shots', 'public', 'playwright-report', 'test-results', '.lighthouseci'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   jsxA11y.flatConfigs.recommended,

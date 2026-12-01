@@ -1,0 +1,29 @@
+.jgrid {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: 1fr;
+  padding-bottom: var(--sec);
+}
+@media (min-width: 800px) {
+  .jgrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+}
+.jcard img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+.jcard h3 {
+  font: 500 26px/1.2 var(--serif);
+  margin-top: 16px;
+}
+.jcard p {
+  color: var(--taupe);
+  font-size: 14px;
+  margin-top: 8px;
+}
+.kicker {
+  margin-top: 16px;
+}

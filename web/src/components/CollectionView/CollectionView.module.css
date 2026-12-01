@@ -1,0 +1,60 @@
+.titleRow {
+  padding: 40px 0 0;
+}
+.titleRow h1 {
+  font: 500 40px/1.1 var(--serif);
+}
+@media (min-width: 900px) {
+  .titleRow h1 {
+    font-size: 56px;
+  }
+}
+.toolsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.left {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+button.filterBtn {
+  min-height: 44px;
+  padding: 0 24px;
+}
+.count {
+  font-size: 14px;
+}
+.removable {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.removable button {
+  border: 1px solid var(--line);
+  padding: 0 12px;
+  min-height: 36px;
+  font-size: 13px;
+}
+.removable button::after {
+  content: '  ×';
+}
+.undo {
+  padding: 32px 0;
+  text-align: center;
+}
+.undo p + p {
+  margin-top: 12px;
+}
+.closing {
+  text-align: center;
+  padding: 64px 0 0;
+  font-size: 15px;
+}

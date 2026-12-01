@@ -1,0 +1,31 @@
+.topics {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr;
+  margin-bottom: 48px;
+}
+@media (min-width: 800px) {
+  .topics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.hcard {
+  border: 1px solid var(--line);
+  padding: 24px;
+}
+.hcard h3 {
+  font: 500 22px/1.2 var(--serif);
+}
+.hcard p {
+  font-size: 14px;
+  color: var(--taupe);
+  margin-top: 8px;
+}
+.search {
+  margin-top: 24px;
+  max-width: 520px;
+}
+.faqs {
+  max-width: 760px;
+  padding-bottom: var(--sec);
+}

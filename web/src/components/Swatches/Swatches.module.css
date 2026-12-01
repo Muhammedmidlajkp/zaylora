@@ -1,0 +1,24 @@
+.swatches {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 32px;
+}
+.pdp {
+  margin: 0 0 8px;
+}
+.sw {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--taupe);
+  position: relative;
+}
+.sw[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: translateX(-50%) rotate(45deg);
+}

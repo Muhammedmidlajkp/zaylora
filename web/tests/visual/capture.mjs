@@ -10,7 +10,10 @@ import { fileURLToPath } from 'node:url';
 const target = process.argv[2] || 'static';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const webRoot = path.resolve(here, '../..');
-const outDir = path.join(webRoot, target === 'static' ? 'reference-shots' : 'current-shots');
+const outDir = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(webRoot, target === 'static' ? 'reference-shots' : 'current-shots');
+// ONLY=home,checkout   captures only states whose name contains one of these words (the journeys still run)
+const ONLY = (process.env.ONLY || '').split(',').map((x) => x.trim()).filter(Boolean);
+const wanted = (name) => ONLY.length === 0 || ONLY.some((w) => name.includes(w));
 const BASE = process.env.BASE_URL || (target === 'static' ? 'http://127.0.0.1:8790' : 'http://127.0.0.1:4173');
 const PRODUCT_IDS = ['noor', 'inaya', 'mehr', 'safa', 'amara', 'sand-hijab', 'blush-khimaar', 'zoya'];
 
@@ -30,7 +33,7 @@ const url = {
 };
 
 fs.mkdirSync(outDir, { recursive: true });
-for (const f of fs.readdirSync(outDir)) if (f.endsWith('.png')) fs.unlinkSync(path.join(outDir, f));
+if (ONLY.length === 0) for (const f of fs.readdirSync(outDir)) if (f.endsWith('.png')) fs.unlinkSync(path.join(outDir, f));
 
 const VIEWPORTS = [
   ['desktop', { width: 1440, height: 900 }, false],
@@ -68,14 +71,21 @@ async function prepare(page) {
   await page.waitForTimeout(350);
 }
 const shot = async (page, name, vpName, { full = true } = {}) => {
+  if (!wanted(name)) return;
   await prepare(page);
   await page.screenshot({ path: path.join(outDir, `${name}-${vpName}.png`), fullPage: full, animations: 'disabled' });
   count.n++;
 };
 const viewShot = async (page, name, vpName) => {
+  if (!wanted(name)) return;
   await page.waitForTimeout(450);
   await page.screenshot({ path: path.join(outDir, `${name}-${vpName}.png`), animations: 'disabled' });
   count.n++;
+};
+
+// A failing journey is reported and skipped, so the other screenshots are still taken.
+const journey = async (label, fn) => {
+  try { await fn(); } catch (e) { console.error(`journey "${label}" failed: ${String(e.message || e).split('\n')[0]}`); process.exitCode = 1; }
 };
 
 const browser = await chromium.launch();
@@ -96,8 +106,8 @@ for (const [vpName, viewport, mobile] of VIEWPORTS) {
   await go(page, url.home); await shot(page, 'home', vpName);
   await go(page, url.collection); await shot(page, 'collection', vpName);
   await go(page, url.collection); await page.click('#open-filter'); await viewShot(page, 'collection-filter-open', vpName);
-  await page.click('#filter .chips[data-k="length"] .chip[data-v="knee"]');
-  await page.click('#filter .chips[data-k="lining"] .chip[data-v="lined"]');
+  await page.click('#filter [data-k="length"] [data-v="knee"]');
+  await page.click('#filter [data-k="lining"] [data-v="lined"]');
   await page.keyboard.press('Escape');
   await shot(page, 'collection-no-results', vpName);
   for (const id of PRODUCT_IDS) { await go(page, url.product(id)); await shot(page, `product-${id}`, vpName); }
@@ -113,13 +123,14 @@ for (const [vpName, viewport, mobile] of VIEWPORTS) {
   await ctx.close();
 
   // ---- India purchase journey in one browser session
+  await journey(`india ${vpName}`, async () => {
   ctx = await newCtx();
   page = await ctx.newPage();
   await page.clock.setFixedTime(new Date('2026-11-30T10:00:00'));
   await go(page, url.product('mehr'));
-  await page.click('#sizes .chip[data-s="M"]');
-  await page.click('#ticks .tick[data-l="56"]');
-  await page.screenshot({ path: path.join(outDir, `product-selected-${vpName}.png`), animations: 'disabled' }); count.n++;
+  await page.click('#sizes [data-s="M"]');
+  await page.click('#ticks [data-l="56"]');
+  if (wanted('product-selected')) { await page.screenshot({ path: path.join(outDir, `product-selected-${vpName}.png`), animations: 'disabled' }); count.n++; }
   await page.click('#save');
   await page.click('#add');
   await viewShot(page, 'bag-drawer', vpName);
@@ -148,8 +159,10 @@ for (const [vpName, viewport, mobile] of VIEWPORTS) {
   await tab('Saved', 'account-saved');
   await tab('Details', 'account-details');
   await ctx.close();
+  });
 
   // ---- Gulf checkout
+  await journey(`gulf ${vpName}`, async () => {
   ctx = await newCtx();
   page = await ctx.newPage();
   await page.clock.setFixedTime(new Date('2026-11-30T10:00:00'));
@@ -160,6 +173,7 @@ for (const [vpName, viewport, mobile] of VIEWPORTS) {
   await go(page, url.checkout);
   await shot(page, 'checkout-gulf', vpName);
   await ctx.close();
+  });
 }
 await browser.close();
 console.log(`${target}: ${count.n} screenshots in ${outDir}`);

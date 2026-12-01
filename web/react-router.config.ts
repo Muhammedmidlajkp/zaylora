@@ -6,6 +6,8 @@ import products from './src/data/products.json' with { type: 'json' };
  * Product pages are generated from products.json, so a new product in the data file becomes a new page.
  */
 export default {
+  // BUILD_DIR lets several builds run side by side (parallel work, tests). Default: build
+  buildDirectory: process.env.BUILD_DIR || 'build',
   ssr: false,
   async prerender({ getStaticPaths }) {
     return [

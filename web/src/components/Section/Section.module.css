@@ -1,0 +1,27 @@
+.sec {
+  padding-block: var(--sec);
+}
+.flush {
+  padding-top: 0;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.head h2 {
+  font: 500 32px/1.15 var(--serif);
+}
+@media (min-width: 900px) {
+  .head h2 {
+    font-size: 40px;
+  }
+}
+/* skip rendering work for sections below the fold until they are near the screen */
+.sec {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}

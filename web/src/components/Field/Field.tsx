@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
+import type { InputHTMLAttributes, ReactNode, Ref, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
 import styles from './Field.module.css';
 
 interface FieldShellProps {
@@ -37,10 +37,10 @@ export function FieldShell({ id, label, hint, error, hideLabel, className, child
 
 type Shared = Omit<FieldShellProps, 'children'>;
 
-export function TextField({ id, label, hint, error, hideLabel, className, wrapId, ...input }: Shared & InputHTMLAttributes<HTMLInputElement>) {
+export function TextField({ id, label, hint, error, hideLabel, className, wrapId, ref, ...input }: Shared & InputHTMLAttributes<HTMLInputElement> & { ref?: Ref<HTMLInputElement> }) {
   return (
     <FieldShell {...{ id, label, hint, error, hideLabel, className, wrapId }}>
-      <input id={id} aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined} {...input} />
+      <input ref={ref} id={id} aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined} {...input} />
     </FieldShell>
   );
 }

@@ -46,10 +46,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 /** After every page change: close any drawer, go to the top and move focus to the new page's heading. */
 function RouteEffects() {
-  const { pathname, search } = useLocation();
+  const { pathname, search, state } = useLocation();
   const { closeSheet } = useUi();
   const first = useRef(true);
+  // keepUi: an in-page change (filters on the collection page) that must not close the drawer, scroll or move focus.
+  const keepUi = (state as { keepUi?: boolean } | null)?.keepUi === true;
   useEffect(() => {
+    if (keepUi) return;
     closeSheet();
     if (first.current) {
       first.current = false;
@@ -61,7 +64,7 @@ function RouteEffects() {
       h1.setAttribute('tabindex', '-1');
       h1.focus({ preventScroll: true });
     }
-  }, [pathname, search, closeSheet]);
+  }, [pathname, search, keepUi, closeSheet]);
   return null;
 }
 

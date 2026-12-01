@@ -1,0 +1,18 @@
+.hero {
+  width: 100%;
+  aspect-ratio: 16/9;
+  max-height: 560px;
+  object-fit: cover;
+}
+.kicker {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+.title {
+  margin-top: 16px;
+}
+.bookText {
+  max-width: 520px;
+}

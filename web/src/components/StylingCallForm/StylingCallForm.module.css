@@ -1,0 +1,18 @@
+.form {
+  margin-top: 24px;
+}
+.chat {
+  font-size: 13px;
+  margin-top: 12px;
+}
+.box {
+  border: 1px solid var(--line);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+.box h3 {
+  font: 500 22px/1.2 var(--serif);
+}
+.box p {
+  margin-top: 8px;
+}

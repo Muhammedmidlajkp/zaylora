@@ -1,6 +1,6 @@
 {
   "include": ["**/*.ts", "**/*.tsx", ".react-router/types/**/*"],
-  "exclude": ["node_modules", "build", "reference-shots", "current-shots"],
+  "exclude": ["node_modules", "build", "build-*", "current-*", "visual-diff-*", "reference-shots", "current-shots"],
   "compilerOptions": {
     "lib": ["DOM", "DOM.Iterable", "ES2022"],
     "types": ["node", "vite/client", "@testing-library/jest-dom"],

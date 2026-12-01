@@ -42,6 +42,8 @@ export const bagSubtotal = (items: BagItem[]): number => items.reduce((n, l) => 
 
 interface BagApi {
   items: BagItem[];
+  /** false until the saved bag has been read from storage (avoids flashing an empty bag). */
+  hydrated: boolean;
   count: number;
   subtotal: number;
   add: (product: Product, size: string, length: number | null) => void;
@@ -63,8 +65,8 @@ export function BagProvider({ children }: { children: ReactNode }) {
   const setQty = useCallback((index: number, qty: number) => dispatch({ type: 'setQty', index, qty }), []);
   const clear = useCallback(() => dispatch({ type: 'clear' }), []);
   const value = useMemo<BagApi>(
-    () => ({ items: state.items, count: bagCount(state.items), subtotal: bagSubtotal(state.items), add, remove, setQty, clear }),
-    [state.items, add, remove, setQty, clear],
+    () => ({ items: state.items, hydrated: state.hydrated, count: bagCount(state.items), subtotal: bagSubtotal(state.items), add, remove, setQty, clear }),
+    [state.items, state.hydrated, add, remove, setQty, clear],
   );
   return <BagContext.Provider value={value}>{children}</BagContext.Provider>;
 }

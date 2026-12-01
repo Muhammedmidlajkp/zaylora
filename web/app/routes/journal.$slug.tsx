@@ -1,15 +1,16 @@
+import { Article } from '@/components/Article/Article';
+import { NotFound } from '@/components/NotFound/NotFound';
+import { findArticle } from '@/data/journal';
 import { pageMeta } from '@/lib/seo';
 import type { Route } from './+types/journal.$slug';
 
-export function meta(_args: Route.MetaArgs) {
-  return pageMeta({ title: 'How to find your purdah length', description: 'Measure once and choose the right purdah length from 52 to 58 inches.', path: '/journal/how-to-find-your-purdah-length' });
+export function meta({ params }: Route.MetaArgs) {
+  const article = findArticle(params.slug);
+  if (!article) return pageMeta({ title: 'Page not found', description: 'This page is not here. Shop new pieces or get help.', path: '/404', noindex: true });
+  return pageMeta({ title: article.title, description: article.summary, path: `/journal/${article.slug}` });
 }
 
-// TODO: placeholder, replaced by the real page
-export default function JournalArticleRoute() {
-  return (
-    <main id="main" className="wrap">
-      <h1>Article</h1>
-    </main>
-  );
+export default function JournalArticleRoute({ params }: Route.ComponentProps) {
+  const article = findArticle(params.slug);
+  return article ? <Article article={article} /> : <NotFound />;
 }

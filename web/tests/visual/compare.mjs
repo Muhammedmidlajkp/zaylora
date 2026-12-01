@@ -9,15 +9,17 @@ import { PNG } from 'pngjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const refDir = path.join(root, 'reference-shots');
-const curDir = path.join(root, 'current-shots');
-const outDir = path.join(root, 'visual-diff');
+const curDir = process.env.CUR_DIR ? path.resolve(process.env.CUR_DIR) : path.join(root, 'current-shots');
+const outDir = process.env.VIS_OUT ? path.resolve(process.env.VIS_OUT) : path.join(root, 'visual-diff');
+// ONLY=home,checkout   compares only screenshots whose name contains one of these words
+const ONLY = (process.env.ONLY || '').split(',').map((x) => x.trim()).filter(Boolean);
 const MAX_DIFF = Number(process.env.MAX_DIFF ?? 2); // percent
 fs.mkdirSync(outDir, { recursive: true });
-for (const f of fs.readdirSync(outDir)) fs.unlinkSync(path.join(outDir, f));
+if (ONLY.length === 0) for (const f of fs.readdirSync(outDir)) fs.unlinkSync(path.join(outDir, f));
 
 const rows = [];
 let failed = 0;
-for (const f of fs.readdirSync(refDir).filter((x) => x.endsWith('.png')).sort()) {
+for (const f of fs.readdirSync(refDir).filter((x) => x.endsWith('.png') && (ONLY.length === 0 || ONLY.some((w) => x.includes(w)))).sort()) {
   const curFile = path.join(curDir, f);
   if (!fs.existsSync(curFile)) { rows.push({ f, pct: 100, note: 'missing in current-shots' }); failed++; continue; }
   const a = PNG.sync.read(fs.readFileSync(path.join(refDir, f)));

@@ -1,0 +1,35 @@
+.match {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .match {
+    grid-template-columns: 5fr 4fr;
+    gap: 96px;
+  }
+}
+.match img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  max-height: 680px;
+}
+.match h2 {
+  font: 500 36px/1.15 var(--serif);
+}
+.match p {
+  margin-top: 16px;
+  color: var(--taupe);
+}
+.label {
+  font-size: 13px;
+  color: var(--taupe);
+  margin: -16px 0 24px;
+}
+.cap {
+  margin-bottom: 16px;
+}
+.rule {
+  margin-bottom: var(--sec);
+}

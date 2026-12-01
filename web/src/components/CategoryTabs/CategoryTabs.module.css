@@ -1,0 +1,42 @@
+.tabs {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+.flush {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+.tab {
+  min-height: 44px;
+  padding: 0 2px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  margin-bottom: -1px;
+}
+a.tab {
+  display: inline-flex;
+  align-items: center;
+}
+.tab[aria-pressed='true'] {
+  color: var(--espresso);
+  border-color: var(--espresso);
+}
+/* phones: the tabs fade at the edge */
+@media (max-width: 899px) {
+  .tabs {
+    -webkit-mask-image: linear-gradient(to right, #000 90%, transparent);
+    mask-image: linear-gradient(to right, #000 90%, transparent);
+    padding-right: 24px;
+  }
+}

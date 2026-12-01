@@ -51,6 +51,8 @@ export function Sheet({ id, domId, variant, labelledBy, initialFocus, children }
   };
 
   return (
+    // The dialog handles Tab itself to keep focus inside (the standard modal focus-trap pattern).
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <aside
       ref={ref}
       id={domId ?? id}
@@ -69,7 +71,8 @@ export function Sheet({ id, domId, variant, labelledBy, initialFocus, children }
 /** The dark layer behind an open drawer. Clicking it closes the drawer. */
 export function Overlay() {
   const { sheet, closeSheet } = useUi();
-  return <div id="overlay" data-print-hide className={`${styles.overlay} ${sheet ? styles.overlayOpen : ''}`.trim()} onClick={closeSheet} />;
+  // Mouse-only convenience: keyboard users close the drawer with Esc or its Close button.
+  return <div id="overlay" aria-hidden="true" data-print-hide className={`${styles.overlay} ${sheet ? styles.overlayOpen : ''}`.trim()} onClick={closeSheet} />;
 }
 
 /** The scrolling middle part of a drawer, between its header and footer. */

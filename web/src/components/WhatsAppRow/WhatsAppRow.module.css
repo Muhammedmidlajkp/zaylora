@@ -1,0 +1,20 @@
+.wa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+  padding: 24px;
+  margin-top: 32px;
+}
+.wa h3 {
+  font: 500 26px/1.2 var(--serif);
+}
+.wa p {
+  color: var(--taupe);
+  font-size: 14px;
+}
+.spaced {
+  margin-top: 48px;
+}

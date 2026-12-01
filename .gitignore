@@ -20,3 +20,9 @@ release/*.zip
 _archive/research/shots/
 _archive/photo-candidates/originals/
 _archive/photo-candidates/candidates/
+web/build-*/
+web/current-*/
+web/visual-diff-*/
+web/current-shots/
+web/visual-diff/
+.playwright-mcp/

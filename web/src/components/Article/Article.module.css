@@ -1,0 +1,33 @@
+.article {
+  max-width: 680px;
+  margin: auto;
+  padding-block: 48px var(--sec);
+}
+.article h1 {
+  font: 500 48px/1.08 var(--serif);
+  margin-top: 16px;
+}
+.article p {
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.75;
+}
+.article figure {
+  margin: 32px -0px;
+}
+.article figure img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+.article figcaption {
+  font-size: 13px;
+  color: var(--taupe);
+  margin-top: 8px;
+}
+.article .actions {
+  margin-top: 32px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}

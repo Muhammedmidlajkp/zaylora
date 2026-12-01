@@ -1,0 +1,73 @@
+.hero img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  max-height: 68vh;
+}
+@media (min-width: 900px) {
+  .hero img {
+    aspect-ratio: 16/9;
+    max-height: 640px;
+  }
+}
+.copy {
+  text-align: center;
+  padding: var(--sec) var(--m) 24px;
+  max-width: 860px;
+  margin: auto;
+}
+.season {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+.copy h1 {
+  font: 500 40px/1.08 var(--serif);
+  margin-top: 16px;
+}
+@media (min-width: 900px) {
+  .copy h1 {
+    font-size: 56px;
+  }
+}
+.copy p {
+  margin: 20px auto 0;
+  max-width: 560px;
+  color: var(--taupe);
+  font-size: 16px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 32px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 32px;
+}
+/* phones: chips stay on one line and scroll sideways with a soft edge */
+@media (max-width: 899px) {
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-inline: var(--m);
+    margin-inline: calc(var(--m) * -1);
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+    mask-image: linear-gradient(to right, #000 88%, transparent);
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chips > * {
+    flex: 0 0 auto;
+  }
+}

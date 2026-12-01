@@ -1,0 +1,20 @@
+.done {
+  max-width: 720px;
+  margin: auto;
+  padding-block: 64px var(--sec);
+  text-align: center;
+}
+.done h1 {
+  font: 500 48px/1.1 var(--serif);
+  margin: 16px 0;
+}
+.done.signin {
+  text-align: left;
+  max-width: 460px;
+}
+.done.signin h1 {
+  font-size: 44px;
+}
+.left {
+  text-align: left;
+}
