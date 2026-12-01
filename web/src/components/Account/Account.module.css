@@ -1,0 +1,106 @@
+/* Account page: copied from the old styles.css (.acct, inline styles of account.js) */
+.acct {
+  display: grid;
+  gap: 32px;
+  padding-block: 32px var(--sec);
+}
+@media (min-width: 900px) {
+  .acct {
+    grid-template-columns: 240px 1fr;
+    gap: 64px;
+  }
+}
+.acct nav {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 900px) {
+  .acct nav {
+    flex-direction: column;
+    border: 0;
+    gap: 0;
+    border-right: 1px solid var(--line);
+    padding-right: 24px;
+  }
+}
+.acct nav button {
+  text-align: left;
+  min-height: 48px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.acct nav button[aria-pressed='true'] {
+  color: var(--espresso);
+  border-color: var(--espresso);
+}
+@media (min-width: 900px) {
+  .acct nav button[aria-pressed='true'] {
+    border-color: transparent;
+  }
+}
+
+/* sign in */
+.mobileField {
+  margin-top: 24px;
+}
+
+/* panel headings (inline styles in the old page) */
+.h2 {
+  font: 500 32px var(--serif);
+}
+.h2.spaced {
+  margin-bottom: 16px;
+}
+.emptyBox {
+  margin-top: 16px;
+}
+.mt16 {
+  margin-top: 16px;
+}
+
+/* orders */
+.orderHead {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.small {
+  font-size: 14px;
+}
+.actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+/* exchanges */
+.intro {
+  font-size: 14px;
+  margin: 8px 0 16px;
+}
+.requestsH {
+  font: 500 24px var(--serif);
+  margin: 24px 0 12px;
+}
+.ok {
+  color: var(--gold-deep);
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* details */
+.detailsBox {
+  max-width: 520px;
+}
+.out {
+  margin-left: 16px;
+}

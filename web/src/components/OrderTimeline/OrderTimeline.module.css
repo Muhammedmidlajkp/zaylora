@@ -1,0 +1,17 @@
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 24px 0;
+}
+.timeline div {
+  border-top: 2px solid var(--line);
+  padding-top: 10px;
+  font-size: 13px;
+  color: var(--taupe);
+}
+.timeline div.on {
+  border-color: var(--espresso);
+  color: var(--espresso);
+  font-weight: 600;
+}
