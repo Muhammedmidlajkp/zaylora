@@ -1,0 +1,36 @@
+.num {
+  color: var(--espresso);
+}
+.first {
+  margin-top: 32px;
+}
+.payNote {
+  font-size: 14px;
+  margin-top: 8px;
+}
+.points {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+}
+.points div {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.points b {
+  font-weight: 600;
+}
+.points.flush {
+  border-top: 0;
+}
+.actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.cta {
+  margin-top: 24px;
+}

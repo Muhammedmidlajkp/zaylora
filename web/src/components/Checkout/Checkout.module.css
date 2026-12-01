@@ -1,0 +1,94 @@
+.co {
+  display: grid;
+  gap: 40px;
+  padding-block: 32px var(--sec);
+}
+@media (min-width: 960px) {
+  .co {
+    grid-template-columns: 7fr 5fr;
+    gap: 80px;
+  }
+}
+.co h1 {
+  font: 500 40px/1.1 var(--serif);
+  margin-bottom: 8px;
+}
+.co h2 {
+  font: 500 26px/1.2 var(--serif);
+  margin: 32px 0 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.co h2 .n {
+  color: var(--gold-deep);
+  margin-right: 8px;
+}
+.otpRow {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+.otpRow .otpField {
+  flex: 1;
+  margin-bottom: 0;
+}
+.otpHint {
+  font-size: 13px;
+  margin-top: 8px;
+}
+.ok {
+  color: var(--gold-deep);
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.labelNote {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.upiField {
+  margin-top: 16px;
+}
+.gstRow {
+  margin-top: 24px;
+}
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+  margin: 16px 0;
+}
+.check input {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--espresso);
+}
+.demoNote {
+  font-size: 13px;
+  margin-top: 12px;
+}
+.summary {
+  background: var(--champagne);
+  padding: 24px;
+  align-self: start;
+}
+@media (min-width: 960px) {
+  .summary {
+    position: sticky;
+    top: 112px;
+  }
+}
+.co .summary h2 {
+  border: 0;
+  margin: 0 0 8px;
+  padding: 0;
+}
+.empty {
+  margin: 12px 0 20px;
+}
+.shop {
+  margin-left: 12px;
+}
