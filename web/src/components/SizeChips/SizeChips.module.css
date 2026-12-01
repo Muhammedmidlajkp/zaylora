@@ -1,0 +1,9 @@
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sizes .chip {
+  min-width: 56px;
+  justify-content: center;
+}

@@ -1,27 +1,31 @@
 import { api } from '@/api';
 import { NotFound } from '@/components/NotFound/NotFound';
-import { pageMeta } from '@/lib/seo';
+import { ProductDetail } from '@/components/ProductDetail/ProductDetail';
+import { wearWith } from '@/lib/product';
+import { pageMeta, productJsonLd } from '@/lib/seo';
 import type { Route } from './+types/product.$id';
 
 export async function loader({ params }: Route.LoaderArgs) {
-  const product = await api.products.get(params.id);
+  const [product, all] = await Promise.all([api.products.get(params.id), api.products.list()]);
   if (!product) throw new Response('Not found', { status: 404 });
-  return { product };
+  return { product, wear: wearWith(product, all) };
 }
 
 export function meta({ data }: Route.MetaArgs) {
   if (!data) return [{ title: 'Page not found | ZAYLORA' }];
   const p = data.product;
-  return pageMeta({ title: p.name, description: `${p.name}. ${p.spec}. Choose your size.`, path: `/product/${p.id}` });
+  return pageMeta({
+    title: p.name,
+    description: `${p.name}. ${p.spec}. Choose your size${p.lengths.length ? ' and length' : ''}.`,
+    path: `/product/${p.id}`,
+    jsonLd: productJsonLd(p),
+  });
 }
 
-// TODO: placeholder, replaced by the real page
 export default function ProductRoute({ loaderData }: Route.ComponentProps) {
-  return (
-    <main id="main" className="wrap">
-      <h1>{loaderData.product.name}</h1>
-    </main>
-  );
+  const { product, wear } = loaderData;
+  // key: a fresh page (no size or length picked) when moving to another piece from "Wear it with"
+  return <ProductDetail key={product.id} product={product} wear={wear} />;
 }
 
 export function ErrorBoundary() {

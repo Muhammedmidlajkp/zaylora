@@ -49,3 +49,32 @@ export function pageMeta({ title, description, path, noindex = false, image = '/
   if (jsonLd) meta.push({ 'script:ld+json': jsonLd });
   return meta;
 }
+
+/**
+ * schema.org Product data for a product page (name, image, price in INR, availability; no reviews or ratings).
+ * Pass it to pageMeta({ jsonLd }); React Router writes it as <script type="application/ld+json"> with "<" escaped as \u003c.
+ */
+export function productJsonLd(p: {
+  id: string;
+  name: string;
+  img: string;
+  spec: string;
+  price: number;
+}): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.name,
+    description: p.spec,
+    image: absoluteUrl(`/img/${p.img}-1200.webp`),
+    sku: p.id,
+    brand: { '@type': 'Brand', name: SITE_NAME },
+    offers: {
+      '@type': 'Offer',
+      price: p.price,
+      priceCurrency: 'INR',
+      availability: 'https://schema.org/InStock',
+      url: absoluteUrl(`/product/${p.id}`),
+    },
+  };
+}

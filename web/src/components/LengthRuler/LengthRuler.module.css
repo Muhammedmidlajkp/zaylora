@@ -1,0 +1,45 @@
+.ruler {
+  position: relative;
+  margin: 8px 0 0;
+  padding: 8px 0 28px;
+}
+.ruler .line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 30px;
+  height: 1px;
+  background: var(--taupe);
+}
+.ruler .ticks {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+.tick {
+  position: relative;
+  width: 56px;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font: 600 13px/1 var(--sans);
+}
+.tick i {
+  display: block;
+  width: 1px;
+  height: 22px;
+  background: var(--taupe);
+}
+.tick[aria-pressed='true'] i {
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  margin-top: 6px;
+  margin-bottom: 7px;
+}
+.tick[aria-pressed='true'] {
+  color: var(--gold-deep);
+}
