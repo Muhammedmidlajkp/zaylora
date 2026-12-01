@@ -1,7 +1,8 @@
 .form {
   margin-top: 24px;
 }
-.chat {
+/* .form .chat: must beat the section rule ".split p { margin-top: 16px }" (the old page used an inline style) */
+.form .chat {
   font-size: 13px;
   margin-top: 12px;
 }

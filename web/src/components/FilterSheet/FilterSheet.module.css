@@ -18,6 +18,23 @@
   justify-content: flex-start;
   margin: 0;
 }
+/* phones: the old site's global ".chips" rule also applied here (one line, sideways scroll, soft edge, inset padding) */
+@media (max-width: 899px) {
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-inline: var(--m);
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+    mask-image: linear-gradient(to right, #000 88%, transparent);
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chips > * {
+    flex: 0 0 auto;
+  }
+}
 footer .grow {
   flex: 1;
 }
