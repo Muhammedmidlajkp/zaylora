@@ -4,7 +4,8 @@ import { api } from '@/api';
 import { CollectionView } from '@/components/CollectionView/CollectionView';
 import { FilterSheet } from '@/components/FilterSheet/FilterSheet';
 import { useUi } from '@/features/ui/ui';
-import { activeKeys, filterProducts, parseFilters, serializeFilters, toggleFilter, type FilterGroup, type ProductFilters } from '@/lib/filters';
+import { useHydrated } from '@/lib/useHydrated';
+import { activeKeys, emptyFilters, filterProducts, parseFilters, serializeFilters, toggleFilter, type FilterGroup, type ProductFilters } from '@/lib/filters';
 import { pageMeta } from '@/lib/seo';
 import type { CategoryTab } from '@/types';
 import type { Route } from './+types/collection';
@@ -23,7 +24,9 @@ export function meta(_args: Route.MetaArgs) {
 export default function CollectionRoute({ loaderData }: Route.ComponentProps) {
   const [params, setParams] = useSearchParams();
   const { openSheet, closeSheet } = useUi();
-  const filters = parseFilters(params);
+  // The prerendered HTML has no filters; read the URL only after hydration so the first render matches it.
+  const hydrated = useHydrated();
+  const filters = hydrated ? parseFilters(params) : emptyFilters();
   const shown = filterProducts(loaderData.products, filters);
 
   // Every change is a new history entry (back and forward work). keepUi tells the shell not to close the drawer or scroll to the top.

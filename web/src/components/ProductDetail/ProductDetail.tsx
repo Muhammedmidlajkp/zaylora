@@ -99,7 +99,9 @@ export function ProductDetail({ product: p, wear }: ProductDetailProps) {
     <>
       <main id="main" className="wrap" data-bg>
         <div className={styles.pdp} id="pdp">
-          <div className={styles.gallery} id="gallery" aria-label="Product images">
+          {/* On phones the photos scroll sideways; tabIndex lets keyboard users scroll them too. */}
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+          <div className={styles.gallery} id="gallery" role="region" aria-label="Product images" tabIndex={0}>
             <Img
               name={p.img}
               alt={`${p.name}, full length`}

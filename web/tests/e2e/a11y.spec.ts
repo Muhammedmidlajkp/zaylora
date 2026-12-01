@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
-import { PRODUCTS } from '../../src/data/products';
+import products from '../../src/data/products.json' with { type: 'json' };
 import { expect, goto, test } from './fixtures';
+
+const PRODUCTS: { id: string; name: string }[] = products;
 
 // axe on every route: no serious or critical issues allowed.
 const routes = [

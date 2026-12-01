@@ -1,5 +1,7 @@
-import { PRODUCTS } from '../../src/data/products';
+import products from '../../src/data/products.json' with { type: 'json' };
 import { addToBag, expect, goto, isMobile, test } from './fixtures';
+
+const PRODUCTS: { id: string; name: string }[] = products;
 
 test.describe('purchase journeys', () => {
   test('1. India: home → filtered collection → product → bag → checkout (OTP, pincode, COD) → confirmation → account', async ({ page, problems }) => {
@@ -115,9 +117,14 @@ test('5. keyboard only: bag drawer, filter sheet and checkout', async ({ page, b
   test.skip(isMobile(page), 'keyboard run is for desktop');
   // Safari only tabs to links with "Option+Tab"; Playwright's WebKit follows that setting
   const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
-  await addToBag(page, 'blush-khimaar', 'One size', null);
+  // blush-khimaar is one size, so "Add to bag" is ready at once
+  await goto(page, '/product/blush-khimaar');
+  await page.locator('#add').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog', { name: 'Your bag' })).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.locator('#bag-btn')).toBeFocused();
+  // focus goes back to the button that opened the drawer
+  await expect(page.locator('#add')).toBeFocused();
 
   // bag drawer: focus inside, Tab stays inside, Esc returns focus
   await page.locator('#bag-btn').focus();
