@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "description": "ZAYLORA demo store: React app (frontend only, mock API)",
-  "engines": { "node": ">=20.19.0" },
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "dev": "react-router dev",
     "build": "react-router build && node scripts/postbuild.mjs",
@@ -14,8 +16,8 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:e2e": "playwright test --project=chromium-desktop --project=chromium-mobile --project=webkit-desktop --project=webkit-mobile",
-    "test:visual": "node tests/visual/compare.mjs",
-    "lhci": "lhci autorun",
+    "test:visual": "node tests/visual/capture.mjs react && node tests/visual/compare.mjs",
+    "lhci": "node scripts/lhci.mjs",
     "release": "node scripts/release.mjs"
   },
   "dependencies": {
