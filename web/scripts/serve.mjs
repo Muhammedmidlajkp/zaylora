@@ -48,10 +48,11 @@ const server = http.createServer((req, res) => {
   let file = resolveFile(req.url || '/');
   let status = 200;
   if (!file) {
-    // unknown path: like the host rule "/* /__spa-fallback.html 200"
+    // unknown path: like the host rule "/* /404.html 404" (see _redirects); the page starts the app, which shows "Page not found"
     const wantsData = (req.url || '').split('?')[0].endsWith('.data');
     if (wantsData) { res.writeHead(404, headers); res.end('Not found'); return; }
-    file = path.join(root, '__spa-fallback.html');
+    file = path.join(root, '404.html');
+    status = 404;
   }
   const ext = path.extname(file);
   res.writeHead(status, { ...headers, 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600' });
