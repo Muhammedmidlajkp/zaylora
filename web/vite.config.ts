@@ -4,5 +4,5 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   plugins: [reactRouter()],
   resolve: { tsconfigPaths: true },
-  build: { sourcemap: false },
+  build: { sourcemap: false, cssCodeSplit: false },
 });

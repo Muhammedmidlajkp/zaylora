@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../' + (process.env.BUILD_DIR || 'build') + '/client');
 const port = Number(process.argv[2] || process.env.PORT || 4173);
@@ -55,7 +56,16 @@ const server = http.createServer((req, res) => {
     status = 404;
   }
   const ext = path.extname(file);
-  res.writeHead(status, { ...headers, 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600' });
+  const type = TYPES[ext] || 'application/octet-stream';
+  const out = { ...headers, 'Content-Type': type, 'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600', Vary: 'Accept-Encoding' };
+  // text files are gzipped, as Netlify, Vercel and Cloudflare do
+  const gzip = /text|javascript|json|svg|xml|manifest/.test(type) && /gzip/.test(String(req.headers['accept-encoding'] || ''));
+  if (gzip) {
+    res.writeHead(status, { ...out, 'Content-Encoding': 'gzip' });
+    fs.createReadStream(file).pipe(zlib.createGzip()).pipe(res);
+    return;
+  }
+  res.writeHead(status, out);
   fs.createReadStream(file).pipe(res);
 });
 server.listen(port, '127.0.0.1', () => console.log(`serving build/client on http://127.0.0.1:${port}`));

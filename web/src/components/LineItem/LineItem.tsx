@@ -36,7 +36,7 @@ export function LineItem({ img, alt, title, lines = [], amount, children, compac
         widths={[480]}
       />
       <div>
-        <h4>{title}</h4>
+        <h3>{title}</h3>
         {lines.map((l, i) => (
           <div className={styles.s} key={i}>
             {l}

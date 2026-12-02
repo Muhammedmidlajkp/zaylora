@@ -6,10 +6,10 @@ Never change a colour, font, size, spacing, copy, logo, photo or business fact. 
 ## Where the truth is
 | What | Where |
 |---|---|
-| Old page markup (copy, structure, classes) | `../site/src/pages/<page>.html` and `../site/src/partials/*.html` |
-| Old page behaviour | `../site/src/js/pages/<page>.js` and `../site/src/js/app.js` |
-| Old CSS (all of it, one file) | `../site/src/css/styles.css` |
-| Old built site (open it to compare) | `../site/dist/*.html` |
+| Old page markup (copy, structure, classes) | `../_archive/static-site/src/pages/<page>.html` and `../_archive/static-site/src/partials/*.html` |
+| Old page behaviour | `../_archive/static-site/src/js/pages/<page>.js` and `../_archive/static-site/src/js/app.js` |
+| Old CSS (all of it, one file) | `../_archive/static-site/src/css/styles.css` |
+| Old built site (open it to compare) | `../_archive/static-site/dist/*.html` |
 | Reference screenshots (visual truth) | `reference-shots/<state>-<desktop|mobile>.png` (63 files) |
 | Spec and decisions | `../docs/spec.md`, `../docs/decisions.md`, `../docs/confirm-list.md` |
 

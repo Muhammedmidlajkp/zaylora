@@ -4,6 +4,7 @@ import type { Route } from './+types/root';
 import { BagDrawer } from '@/components/BagDrawer/BagDrawer';
 import { Footer } from '@/components/Footer/Footer';
 import { Header } from '@/components/Header/Header';
+import { srcSetFor } from '@/components/Img/Img';
 import { NotFound } from '@/components/NotFound/NotFound';
 import { Overlay } from '@/components/Sheet/Sheet';
 import { SearchDrawer } from '@/components/SearchDrawer/SearchDrawer';
@@ -24,12 +25,28 @@ export const links: Route.LinksFunction = () => [
   { rel: 'manifest', href: '/manifest.webmanifest' },
 ];
 
+/**
+ * The home hero photo is the largest thing on the first screen. Its preload goes first in <head>, before the scripts and
+ * styles, so the browser fetches it at once (phone picture below 900px, desktop picture from 900px).
+ */
+function HeroPreload() {
+  const { pathname } = useLocation();
+  if (pathname !== '/') return null;
+  return (
+    <>
+      <link rel="preload" as="image" imageSrcSet={srcSetFor('hero-phone')} imageSizes="100vw" media="(max-width: 899px)" fetchPriority="high" />
+      <link rel="preload" as="image" imageSrcSet={srcSetFor('hero-desktop')} imageSizes="100vw" media="(min-width: 900px)" fetchPriority="high" />
+    </>
+  );
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <HeroPreload />
         <meta name="theme-color" content="#F8F5EF" />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
         <Meta />
