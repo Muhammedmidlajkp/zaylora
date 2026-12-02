@@ -17,10 +17,12 @@ const deploy = path.join(out, 'ZAYLORA-react-deploy.zip');
 const source = path.join(out, 'ZAYLORA-react-source.zip');
 for (const f of [deploy, source]) fs.rmSync(f, { force: true });
 
-// `tar -a` writes a .zip on Windows (bsdtar), macOS and most Linux (libarchive); fall back to `zip` elsewhere.
+// `tar -a` writes a .zip with bsdtar (built into Windows and macOS); fall back to `zip` elsewhere.
+// On Windows use the system tar.exe by full path: Git Bash puts GNU tar first, and GNU tar cannot write zips.
+const TAR = process.platform === 'win32' ? `"${process.env.SystemRoot || 'C:\\Windows'}\\System32\\tar.exe"` : 'tar';
 const zip = (file, cwd, items, excludes = []) => {
   try {
-    run(`tar -a -c -f "${file}" ${excludes.map((e) => `--exclude="${e}"`).join(' ')} ${items.join(' ')}`, cwd);
+    run(`${TAR} -a -c -f "${file}" ${excludes.map((e) => `--exclude="${e}"`).join(' ')} ${items.join(' ')}`, cwd);
   } catch {
     run(`zip -qr "${file}" ${items.join(' ')} ${excludes.map((e) => `-x "${e}/*"`).join(' ')}`, cwd);
   }
