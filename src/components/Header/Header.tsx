@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { useBag } from '@/features/bag/bag';
 import { useUi } from '@/features/ui/ui';
+import { Icon } from '../Icon/Icon';
 import styles from './Header.module.css';
 
 const LOGO_SIZES = '(min-width:900px) 206px, 140px';
@@ -47,7 +48,8 @@ export function Header() {
             aria-controls="mnav"
             onClick={() => setMenuOpen((o) => !o)}
           >
-            {menuOpen ? 'Close' : 'Menu'}
+            <Icon name={menuOpen ? 'close' : 'menu'} />
+            <span className="sr">{menuOpen ? 'Close menu' : 'Menu'}</span>
           </button>
           <Link className={styles.logo} to="/" aria-label="ZAYLORA home">
             <img
@@ -60,14 +62,21 @@ export function Header() {
             />
           </Link>
           <div className={styles.tools}>
-            <button type="button" className={`${styles.tool} ${styles.hideS}`} id="search-btn" aria-haspopup="dialog" onClick={() => openSheet('search')}>
-              Search
+            <button type="button" className={styles.tool} id="search-btn" aria-haspopup="dialog" onClick={() => openSheet('search')}>
+              <Icon name="search" />
+              <span className="sr">Search</span>
             </button>
             <Link className={`${styles.tool} ${styles.hideS}`} to="/account">
-              Account
+              <Icon name="account" />
+              <span className="sr">Account</span>
             </Link>
             <button type="button" className={styles.tool} id="bag-btn" aria-haspopup="dialog" onClick={() => openSheet('bag')}>
-              Bag (<span id="bag-count" aria-live="polite">{count}</span>)<span className="sr"> items, open bag</span>
+              <Icon name="bag" />
+              <span className="sr">Bag, </span>
+              <span id="bag-count" className={styles.badge} data-empty={count === 0 ? '' : undefined} aria-live="polite">
+                {count}
+              </span>
+              <span className="sr"> items, open bag</span>
             </button>
           </div>
         </div>
