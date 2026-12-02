@@ -1,2 +1,0 @@
-Reviewer (Creative, sonnet). R1: useful skeptic pass (evidence thinnest where proposals most specific; Gulf unaddressed) but least concrete; Editorial base weakest for cautious buyers. R2: most complete/actionable; weakness: three-way blend, service strip at top may crowd hero. R3: strongest original angles (length ruler, /look pages, fabric-for-heat row), thinner on type/a11y, adds scope. R4: safe consensus, adopts Worn/Flat + density that R2 rightly cuts.
-FINAL RANKING: 2,3,4,1

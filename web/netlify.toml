@@ -1,8 +1,0 @@
-# Netlify: connect the Git repository and set "Base directory" to web (or drag web/build/client onto app.netlify.com/drop).
-# Security headers and the 404 rule come from build/client/_headers and build/client/_redirects (written by scripts/postbuild.mjs).
-[build]
-  command = "npm run build"
-  publish = "build/client"
-
-[build.environment]
-  NODE_VERSION = "22"
