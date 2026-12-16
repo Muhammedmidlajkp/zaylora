@@ -22,7 +22,7 @@ export function Hero() {
     <section className={styles.hero} aria-label="Winter 26">
       <picture>
         <source media="(min-width:900px)" srcSet={srcSetFor('hero-desktop')} sizes="100vw" />
-        <Img name="hero-phone" alt="Soft light through linen curtains" width={800} height={1000} sizes="100vw" priority />
+        <Img name="hero-phone" alt="A woman in an ivory abaya and taupe hijab standing beside a pale plaster arch" width={800} height={1000} sizes="100vw" priority />
       </picture>
       <div className={styles.copy}>
         <div className={`caps muted ${styles.season}`}>

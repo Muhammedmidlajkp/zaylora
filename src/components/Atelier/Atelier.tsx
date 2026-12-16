@@ -20,7 +20,7 @@ export function Atelier() {
     <main id="main">
       <Img
         name="atelier-intro"
-        alt="Hands stitching white fabric"
+        alt="Two artisans hand-finishing modest-fashion garments in a warm contemporary atelier"
         width={1200}
         height={675}
         sizes="100vw"
@@ -44,7 +44,7 @@ export function Atelier() {
         <SplitSection>
           <Img
             name="atelier-craft"
-            alt="Tailor's hands pinning fabric"
+            alt="Artisan hands finishing lilac and stone modest-fashion fabrics"
             width={1200}
             height={1500}
             sizes="(min-width: 900px) 45vw, 100vw"
@@ -74,7 +74,7 @@ export function Atelier() {
           </div>
           <Img
             name="craft-hands"
-            alt="Hands embroidering fabric"
+            alt="Artisan hands working a fine needle into folded modest-fashion fabric"
             width={1200}
             height={1500}
             sizes="(min-width: 900px) 45vw, 100vw"

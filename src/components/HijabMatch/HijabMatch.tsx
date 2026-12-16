@@ -19,7 +19,7 @@ export function HijabMatch() {
     <Section id="match" labelledBy="match-h" flush>
       <hr className={`hair ${styles.rule}`} />
       <div className={styles.match}>
-        <Img name="hijab-match-set" alt="A set with its colour-matched hijab" width={800} height={1000} sizes="(min-width:900px) 45vw, 100vw" />
+        <Img name="hijab-match-set" alt="Two women wearing sand and blush hijabs with softly coordinated modest looks" width={800} height={1000} sizes="(min-width:900px) 45vw, 100vw" />
         <div>
           <div className={`caps muted ${styles.cap}`}>Hijab match</div>
           <h2 id="match-h">A hijab chosen to sit with every set.</h2>
