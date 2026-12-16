@@ -229,6 +229,9 @@ export function ProductDetail({ product: p, wear }: ProductDetailProps) {
 
       <TryOnSheet
         productName={p.name}
+        category={p.cat}
+        colour={p.colour.hex}
+        semiSheer={p.sheer === 'Semi-sheer'}
         size={size}
         lengths={p.lengths}
         length={len}

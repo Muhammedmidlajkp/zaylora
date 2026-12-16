@@ -10,7 +10,7 @@ import { SizeChips } from '../SizeChips/SizeChips';
 import { TextAnchor } from '../TextLink/TextLink';
 import { CameraError, type CameraErrorCode, getVideoInputs, openCamera, stopCamera } from '@/features/tryon/camera';
 import { detectPose, createPoseLandmarker } from '@/features/tryon/pose';
-import { drawPose } from '@/features/tryon/drawing';
+import { drawPose, type GarmentCategory } from '@/features/tryon/drawing';
 import { LandmarkSmoother } from '@/features/tryon/smoothing';
 import type { NormalizedLandmark } from '@mediapipe/tasks-vision';
 import styles from './TryOn.module.css';
@@ -20,6 +20,9 @@ type TryOnErrorCode = CameraErrorCode | 'model-failed';
 
 interface TryOnProps {
   productName: string;
+  category: GarmentCategory;
+  colour: string;
+  semiSheer: boolean;
   size: string | null;
   lengths: number[];
   length: number | null;
@@ -96,6 +99,9 @@ export function TryOnSheet(props: TryOnProps) {
 
 function TryOnSheetOpen({
   productName,
+  category,
+  colour,
+  semiSheer,
   size,
   lengths,
   length,
@@ -152,7 +158,7 @@ function TryOnSheetOpen({
       try {
         const result = detectPose(landmarkerRef.current, videoRef.current, time);
         const landmarks = smootherRef.current.update(result.landmarks[0] ?? null);
-        drawPose(canvasRef.current, videoRef.current, landmarks, frontCamera);
+        drawPose(canvasRef.current, videoRef.current, landmarks, frontCamera, { category, colour, semiSheer });
         setGuidance((previous) => {
           const next = guidanceFor(landmarks);
           return previous === next ? previous : next;
@@ -165,7 +171,7 @@ function TryOnSheetOpen({
       }
     }
     frameRef.current = requestAnimationFrame(drawFrame);
-  }, [frontCamera, stopSession]);
+  }, [category, colour, frontCamera, semiSheer, stopSession]);
 
   const startSession = useCallback(
     async (facingMode: 'user' | 'environment', deviceId?: string) => {
@@ -312,7 +318,7 @@ function TryOnSheetOpen({
 
             {status === 'ready' ? (
               <>
-                <p className={styles.kicker}>Live preview</p>
+                <p className={styles.kicker}>Style preview</p>
                 <h3>{productName}</h3>
                 <p className={styles.live} role="status" aria-live="polite">
                   {guidance}
@@ -334,7 +340,7 @@ function TryOnSheetOpen({
                     </>
                   ) : null}
                 </div>
-                <div className={styles.notice}>Upper-body live preview. No head-to-foot view is needed. Actual fit and drape may differ.</div>
+                <div className={styles.notice}>Style preview follows your upper body. No head-to-foot view is needed. Actual fit and drape may differ.</div>
                 <Button id="tryon-add" block disabled={addDisabled} onClick={onAdd}>
                   {addLabel}
                 </Button>
