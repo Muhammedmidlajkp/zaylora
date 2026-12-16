@@ -89,45 +89,72 @@ const drawGarment = (
   const shoulderY = (leftShoulder.y + rightShoulder.y) / 2;
   const hipLeft = pointAt(points, 23);
   const hipRight = pointAt(points, 24);
-  const waistY = hipLeft && hipRight ? Math.max(shoulderY + 80, (hipLeft.y + hipRight.y) / 2) : shoulderY + shoulderWidth * 1.45;
-  const hemY = Math.min(height + 24, Math.max(waistY + shoulderWidth * 1.9, shoulderY + 250));
+  const waistY = hipLeft && hipRight && hipLeft.y > shoulderY && hipRight.y > shoulderY
+    ? Math.max(shoulderY + shoulderWidth * 0.85, (hipLeft.y + hipRight.y) / 2)
+    : shoulderY + shoulderWidth * 1.45;
   const isWide = options.category === 'purdah' || options.category === 'occasion';
-  const flare = shoulderWidth * (isWide ? 0.95 : 0.6);
+  const hemY = Math.min(height + 24, Math.max(waistY + shoulderWidth * (isWide ? 2.35 : 1.9), isWide ? height * 0.94 : shoulderY + 250));
+  const waistInset = shoulderWidth * (isWide ? 0.08 : 0.16);
+  const flare = shoulderWidth * (isWide ? 0.78 : 0.48);
   const leftHem = Math.max(-24, shoulderLeft - flare);
   const rightHem = Math.min(width + 24, shoulderRight + flare);
-  const alpha = options.semiSheer ? 0.48 : 0.86;
+  const bodyLeft = shoulderLeft - shoulderWidth * 0.12;
+  const bodyRight = shoulderRight + shoulderWidth * 0.12;
+  const waistLeft = shoulderLeft + waistInset;
+  const waistRight = shoulderRight - waistInset;
+  const alpha = options.semiSheer ? 0.56 : 0.9;
 
   context.save();
   context.globalAlpha = alpha;
-  context.fillStyle = options.colour;
-  context.strokeStyle = 'rgba(248,245,239,0.76)';
-  context.lineWidth = 1.5;
+  const garmentGradient = context.createLinearGradient(0, shoulderY, 0, hemY);
+  garmentGradient.addColorStop(0, options.colour);
+  garmentGradient.addColorStop(0.58, options.colour);
+  garmentGradient.addColorStop(1, 'rgba(52, 40, 32, 0.72)');
+  context.fillStyle = garmentGradient;
+  context.strokeStyle = 'rgba(248,245,239,0.82)';
+  context.lineWidth = 2;
 
+  // Build one continuous dress silhouette, then cut a small neckline into its top edge.
   context.beginPath();
-  context.moveTo(shoulderLeft - shoulderWidth * 0.08, shoulderY);
-  context.quadraticCurveTo(shoulderLeft, shoulderY - 10, shoulderLeft + shoulderWidth * 0.22, shoulderY - 2);
-  context.lineTo(shoulderRight - shoulderWidth * 0.22, shoulderY - 2);
-  context.quadraticCurveTo(shoulderRight, shoulderY - 10, shoulderRight + shoulderWidth * 0.08, shoulderY);
-  context.lineTo(rightHem, hemY);
-  context.lineTo(leftHem, hemY);
+  context.moveTo(bodyLeft, shoulderY + shoulderWidth * 0.04);
+  context.quadraticCurveTo(shoulderLeft, shoulderY - shoulderWidth * 0.08, shoulderLeft + shoulderWidth * 0.22, shoulderY);
+  context.quadraticCurveTo((shoulderLeft + shoulderRight) / 2, shoulderY + shoulderWidth * 0.12, shoulderRight - shoulderWidth * 0.22, shoulderY);
+  context.quadraticCurveTo(shoulderRight, shoulderY - shoulderWidth * 0.08, bodyRight, shoulderY + shoulderWidth * 0.04);
+  context.lineTo(waistRight, waistY);
+  context.quadraticCurveTo(shoulderRight + shoulderWidth * 0.08, waistY + shoulderWidth * 0.45, rightHem, hemY - shoulderWidth * 0.08);
+  context.quadraticCurveTo((rightHem + leftHem) / 2, hemY + shoulderWidth * 0.03, leftHem, hemY - shoulderWidth * 0.08);
+  context.quadraticCurveTo(shoulderLeft - shoulderWidth * 0.08, waistY + shoulderWidth * 0.45, waistLeft, waistY);
   context.closePath();
-  context.fill();
+    const centerX = (shoulderLeft + shoulderRight) / 2;
+    const necklineWidth = shoulderWidth * 0.13;
+    context.moveTo(centerX - necklineWidth, shoulderY + shoulderWidth * 0.03);
+    context.quadraticCurveTo(centerX, shoulderY + shoulderWidth * 0.17, centerX + necklineWidth, shoulderY + shoulderWidth * 0.03);
+    context.quadraticCurveTo(centerX, shoulderY - shoulderWidth * 0.02, centerX - necklineWidth, shoulderY + shoulderWidth * 0.03);
+  context.fill('evenodd');
   context.stroke();
 
   drawSleeve(context, points, 11, 13, 15, shoulderWidth, options.colour, alpha);
   drawSleeve(context, points, 12, 14, 16, shoulderWidth, options.colour, alpha);
 
-  context.globalAlpha = Math.min(0.42, alpha);
-  context.strokeStyle = 'rgba(248,245,239,0.62)';
-  context.lineWidth = 1;
+  context.globalAlpha = Math.min(0.64, alpha);
+  context.strokeStyle = 'rgba(248,245,239,0.82)';
+  context.lineWidth = 2;
   const pleatCount = options.category === 'purdah' ? 7 : 5;
   for (let index = 1; index <= pleatCount; index += 1) {
     const x = leftHem + ((rightHem - leftHem) * index) / (pleatCount + 1);
     context.beginPath();
-    context.moveTo(shoulderLeft + (shoulderRight - shoulderLeft) * (index / (pleatCount + 1)), shoulderY + 18);
-    context.lineTo(x, hemY - 4);
+    const topX = shoulderLeft + (shoulderRight - shoulderLeft) * (index / (pleatCount + 1));
+    context.moveTo(topX, shoulderY + shoulderWidth * 0.16);
+    context.bezierCurveTo(topX, waistY, x - shoulderWidth * 0.08, hemY - shoulderWidth * 0.5, x, hemY - 4);
     context.stroke();
   }
+  context.globalAlpha = 0.62;
+  context.strokeStyle = 'rgba(78,64,52,0.38)';
+  context.lineWidth = 1;
+  context.beginPath();
+  context.moveTo((shoulderLeft + shoulderRight) / 2, shoulderY + shoulderWidth * 0.15);
+  context.lineTo((shoulderLeft + shoulderRight) / 2, Math.min(waistY, hemY));
+  context.stroke();
   context.restore();
 };
 
