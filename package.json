@@ -8,12 +8,13 @@
     "node": ">=20.19.0"
   },
   "scripts": {
-    "dev": "react-router dev",
-    "build": "react-router build && node scripts/postbuild.mjs",
+    "dev": "node scripts/copy-mediapipe.mjs && react-router dev",
+    "build": "node scripts/copy-mediapipe.mjs && react-router build && node scripts/postbuild.mjs",
     "preview": "node scripts/serve.mjs",
     "typecheck": "react-router typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "1.4.0",
     "@react-router/node": "~7.18.7",
     "isbot": "^5.1.36",
     "react": "^19.3.1",

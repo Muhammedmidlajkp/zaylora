@@ -6,7 +6,7 @@ interface SheetProps {
   id: SheetId;
   /** DOM id of the drawer, kept for tests and anchors. */
   domId?: string;
-  variant: 'bag' | 'search' | 'filter';
+  variant: 'bag' | 'search' | 'filter' | 'tryon';
   labelledBy: string;
   /** CSS selector of the element that gets focus when the drawer opens. Defaults to the first button, link or field. */
   initialFocus?: string;
@@ -63,7 +63,7 @@ export function Sheet({ id, domId, variant, labelledBy, initialFocus, children }
       data-print-hide
       className={[styles.sheet, styles[variant], open ? styles.open : ''].filter(Boolean).join(' ')}
     >
-      {children}
+      {open ? children : null}
     </aside>
   );
 }

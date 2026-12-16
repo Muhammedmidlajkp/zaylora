@@ -1,6 +1,7 @@
 node_modules/
 build/
 .react-router/
+public/mediapipe/wasm/
 .env
 .env.*
 !.env.example

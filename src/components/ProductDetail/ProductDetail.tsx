@@ -26,6 +26,8 @@ import { SectionHead } from '../Section/Section';
 import { SizeChips } from '../SizeChips/SizeChips';
 import { Swatches } from '../Swatches/Swatches';
 import { TextAnchor, TextButton } from '../TextLink/TextLink';
+import { Icon } from '../Icon/Icon';
+import { TryOnSheet } from '../TryOn/TryOn';
 import styles from './ProductDetail.module.css';
 
 const GALLERY_SIZES = '(min-width:900px) 40vw, 88vw';
@@ -161,6 +163,11 @@ export function ProductDetail({ product: p, wear }: ProductDetailProps) {
                 </div>
                 <LengthRuler lengths={p.lengths} selected={len} onSelect={setLen} />
               </div>
+
+              <button type="button" className={styles.tryOn} onClick={() => openSheet('tryon')}>
+                <Icon name="camera" size={19} />
+                <span>Try it on live</span>
+              </button>
             </div>
 
             <Button block id="add" disabled={!ready} onClick={doAdd}>
@@ -219,6 +226,20 @@ export function ProductDetail({ product: p, wear }: ProductDetailProps) {
           <ProductGrid id="wear" products={wear} columns="two" />
         </section>
       </main>
+
+      <TryOnSheet
+        productName={p.name}
+        size={size}
+        lengths={p.lengths}
+        length={len}
+        needLength={needLen}
+        sizes={p.sizes}
+        onSizeChange={setSize}
+        onLengthChange={setLen}
+        addDisabled={!ready}
+        addLabel={label}
+        onAdd={doAdd}
+      />
 
       <div className={styles.stickyBar} id="sticky" hidden={stickyHidden} data-print-hide>
         <div>

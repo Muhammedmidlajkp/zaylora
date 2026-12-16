@@ -1,5 +1,5 @@
 /** Thin-line icons for the header. They take the text colour (currentColor) and are hidden from screen readers. */
-export type IconName = 'search' | 'account' | 'bag' | 'menu' | 'close';
+export type IconName = 'search' | 'account' | 'bag' | 'menu' | 'close' | 'camera';
 
 const PATHS: Record<IconName, React.ReactNode> = {
   search: (
@@ -22,6 +22,12 @@ const PATHS: Record<IconName, React.ReactNode> = {
   ),
   menu: <path d="M3.5 7h17M3.5 12h17M3.5 17h17" />,
   close: <path d="M5.5 5.5l13 13M18.5 5.5l-13 13" />,
+  camera: (
+    <>
+      <path d="M4 8.5h3l1.5-2h7l1.5 2h3v10.5H4V8.5Z" />
+      <circle cx="12" cy="13.5" r="3.25" />
+    </>
+  ),
 };
 
 export function Icon({ name, size = 22 }: { name: IconName; size?: number }) {

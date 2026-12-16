@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 /** Which drawer is open. Only one at a time. */
-export type SheetId = 'bag' | 'search' | 'filter';
+export type SheetId = 'bag' | 'search' | 'filter' | 'tryon';
 
 interface UiApi {
   sheet: SheetId | null;

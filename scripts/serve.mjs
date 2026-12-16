@@ -12,7 +12,7 @@ const port = Number(process.argv[2] || process.env.PORT || 4173);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json', '.data': 'text/x-script', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
-  '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json',
+  '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.webmanifest': 'application/manifest+json',
   '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml',
 };
 
@@ -59,7 +59,7 @@ const server = http.createServer((req, res) => {
   const type = TYPES[ext] || 'application/octet-stream';
   const out = { ...headers, 'Content-Type': type, 'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600', Vary: 'Accept-Encoding' };
   // text files are gzipped, as Netlify, Vercel and Cloudflare do
-  const gzip = /text|javascript|json|svg|xml|manifest/.test(type) && /gzip/.test(String(req.headers['accept-encoding'] || ''));
+  const gzip = /text|javascript|json|svg|xml|manifest|wasm/.test(type) && /gzip/.test(String(req.headers['accept-encoding'] || ''));
   if (gzip) {
     res.writeHead(status, { ...out, 'Content-Encoding': 'gzip' });
     fs.createReadStream(file).pipe(zlib.createGzip()).pipe(res);

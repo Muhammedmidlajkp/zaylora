@@ -53,7 +53,7 @@ for (const file of pages) {
 const styleList = ["'self'", ...[...styleHashes].sort()].join(' ');
 const csp = [
   "default-src 'self'",
-  `script-src ${["'self'", ...[...scriptHashes].sort()].join(' ')}`,
+  `script-src ${["'self'", "'wasm-unsafe-eval'", ...[...scriptHashes].sort()].join(' ')}`,
   `style-src ${styleList}`,
   `style-src-elem ${styleList}`,
   // style attributes carry dynamic values only (colour swatches); same rule as the old site
@@ -72,7 +72,7 @@ const securityHeaders = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'X-Frame-Options': 'DENY',
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+  'Permissions-Policy': 'camera=(self), microphone=(), geolocation=(), payment=()',
   // HSTS without includeSubDomains on purpose (other subdomains of the client's domain may not be on HTTPS)
   'Strict-Transport-Security': 'max-age=31536000',
 };
@@ -81,6 +81,7 @@ const cacheRules = [
   ['/assets/*', 'public, max-age=31536000, immutable'], // file names carry a content hash
   ['/fonts/*', 'public, max-age=31536000, immutable'],
   ['/img/*', 'public, max-age=604800'],
+  ['/mediapipe/*', 'public, max-age=31536000, immutable'],
 ];
 
 // 3a. Netlify and Cloudflare Pages

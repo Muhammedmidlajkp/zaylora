@@ -5,4 +5,10 @@ export default defineConfig({
   plugins: [reactRouter()],
   resolve: { tsconfigPaths: true },
   build: { sourcemap: false, cssCodeSplit: false },
+  server: {
+    headers: {
+      // Keep MediaPipe's optional usage logging from leaving the development origin.
+      'Content-Security-Policy': "connect-src 'self';",
+    },
+  },
 });
